@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  passwordHash  String
+  role          String   @default("viewer")
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  lastLoginAt   DateTime?
+  sessions      Session[]
+  events        ComplianceEvent[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([expiresAt])
+}
+
+model BrandSettings {
+  id              String   @id @default(cuid())
+  brandName       String   @default("POIPOI")
+  threadsHandle   String   @default("@poipoi.id")
+  toneOfVoice     String   @default("")
+  disclosureTag   String   @default("#ad #sponsored")
+  bannedKeywords  String[] @default([])
+  rateLimits      Json     @default("{\"maxPostsPerKocPerDay\":50,\"minJitterSeconds\":300,\"maxJitterSeconds\":2700}")
+  updatedAt       DateTime @updatedAt
+  updatedBy       String?
+}
+
+model ComplianceEvent {
+  id        String   @id @default(cuid())
+  type      String
+  actor     String
+  target    String?
+  payload   Json
+  createdAt DateTime @default(now())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([type])
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model KillSwitch {
+  id        String   @id @default(cuid())
+  active    Boolean  @default(false)
+  reason    String?
+  activatedBy String?
+  activatedAt DateTime?
+  deactivatedAt DateTime?
+}
