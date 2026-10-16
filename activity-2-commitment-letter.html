@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POIPOI Q4 — Activity Detail: Commitment Letter</title>
+<style>
+  :root{
+    --blue:#3FA9F5;
+    --blue-deep:#2E89D6;
+    --blue-soft:#D6ECFB;
+    --orange:#FF8A3D;
+    --orange-soft:#FFE3CC;
+    --pink:#E63A8E;
+    --pink-soft:#FFD6E7;
+    --green:#4CC38A;
+    --green-soft:#D5F2E2;
+    --yellow:#FFC93C;
+    --yellow-soft:#FFF1CC;
+    --purple:#9C6FE4;
+    --purple-soft:#E5D7F8;
+    --ink:#1F2937;
+    --ink-soft:#4B5563;
+    --bg:#EAF6FF;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);font-family:'Helvetica Neue','Segoe UI','Poppins',Arial,sans-serif;color:var(--ink);padding:32px;}
+  .slide{width:1500px;margin:0 auto;background:var(--bg);border-radius:28px;padding:36px 40px 32px;box-shadow:0 8px 24px rgba(47,137,214,0.10);position:relative;overflow:hidden;}
+  .slide::before{content:"";position:absolute;inset:0;border:6px solid #BFD9F2;border-radius:28px;pointer-events:none;}
+  .meta{display:flex;justify-content:space-between;margin-bottom:18px;color:var(--blue);font-weight:600;}
+  .chip{border:2px solid #BFD9F2;border-radius:999px;padding:8px 22px;background:#fff;font-size:18px;color:var(--blue);}
+  .title{text-align:center;font-size:54px;font-weight:800;color:var(--purple);letter-spacing:0.5px;margin:6px 0 8px;}
+  .sub{text-align:center;color:var(--ink-soft);font-size:20px;margin-bottom:24px;font-weight:500;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px;}
+  .kpi{background:var(--card);border-radius:20px;padding:22px;text-align:center;border:2px solid #E6F1FB;}
+  .kpi .num{font-size:42px;font-weight:800;color:var(--purple);line-height:1;}
+  .kpi .lbl{font-size:14px;color:var(--ink-soft);margin-top:6px;}
+  .panel{background:var(--card);border-radius:22px;padding:24px 28px;border:2px solid #E6F1FB;box-shadow:0 8px 24px rgba(47,137,214,0.10);margin-bottom:18px;}
+  .panel h3{color:var(--blue-deep);font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .panel h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--blue);}
+  .panel h3 .dot.purple{background:var(--purple);}
+  .panel h3 .dot.green{background:var(--green);}
+  .panel h3 .dot.pink{background:var(--pink);}
+  .panel h3 .dot.orange{background:var(--orange);}
+  .panel h3 .dot.yellow{background:var(--yellow);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+  ul{padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7;}
+  ul li{margin-bottom:6px;}
+  ul li b{color:var(--blue-deep);}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{background:var(--purple);color:#fff;padding:10px;text-align:left;font-size:14px;}
+  td{padding:10px;border-bottom:1px solid #E6F1FB;color:var(--ink);}
+  tr:nth-child(even){background:#F5FBFF;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;}
+  .b-purple{background:var(--purple);}
+  .b-orange{background:var(--orange);}
+  .b-blue{background:var(--blue);}
+  .copybox{background:#F5FBFF;border-left:4px solid var(--purple);padding:14px 18px;border-radius:10px;font-size:15px;color:var(--ink);line-height:1.6;}
+  .copybox b{color:var(--blue-deep);}
+  .tier{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;}
+  .tier-card{background:linear-gradient(135deg,#F5FBFF,#E5D7F8);border:2px solid var(--purple);border-radius:16px;padding:18px;text-align:center;}
+  .tier-card .name{font-weight:800;color:var(--purple);font-size:18px;margin-bottom:6px;}
+  .tier-card .min{font-size:24px;font-weight:800;color:var(--ink);}
+  .tier-card .sub{font-size:13px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="meta">
+    <span class="chip">Prepared by Brand &amp; Marketing POIPOI</span>
+    <span class="chip">Confidential</span>
+  </div>
+
+  <div class="title">Activity 2 — Commitment Letter (CL)</div>
+  <div class="sub">"Komitmen Bareng, Stok Aman, Cuan Terus!" — Lock-in Nov, Harvest Des</div>
+
+  <!-- KPI ROW -->
+  <div class="grid">
+    <div class="kpi"><div class="num">Rp 750 jt</div><div class="lbl">Target Nilai CL Q1</div></div>
+    <div class="kpi"><div class="num">120</div><div class="lbl">Target Mitra Sign CL</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lbl">Tier Reward (B/S/G)</div></div>
+    <div class="kpi"><div class="num">Nov W2</div><div class="lbl">Partner Gathering</div></div>
+  </div>
+
+  <!-- OBJECTIVE + MECHANIC -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot"></span>Objective</h3>
+      <ul>
+        <li>Lock-in pesanan Q1 dari mitra existing + mitra baru JBP Okt.</li>
+        <li>Amankan <b>stok &amp; display besar</b> di toko mitra untuk harvest Nataru.</li>
+        <li>Tingkatkan <b>average order value</b> lewat tier reward.</li>
+        <li>Bangun kebiasaan <b>order planning</b> (bukan reaktif), kurangi stock-out peak season.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="dot purple"></span>Mekanik Program</h3>
+      <ul>
+        <li>Mitra tanda tangan <b>Commitment Letter</b> berisi volume Q1 yang dijanjikan (mis. min. 50 box/bulan).</li>
+        <li>Benefit: <b>extra margin 2–5%</b>, akses promo bundling,优先stok Nataru, materi XL.</li>
+        <li>Tier otomatis: Bronze / Silver / Gold berdasarkan volume komitmen.</li>
+        <li>Penalti: jika tidak tercapai 70% komitmen, mitra turun tier di Q2.</li>
+        <li>Dokumen CL ditandatangani di <b>Partner Gathering</b> Nov W2.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TIER STRUCTURE -->
+  <div class="panel">
+    <h3><span class="dot green"></span>Tier Reward CL</h3>
+    <div class="tier">
+      <div class="tier-card">
+        <div class="name">BRONZE</div>
+        <div class="min">50–100 box/bln</div>
+        <div class="sub">Extra 2% benefit · Akses bundling promo</div>
+      </div>
+      <div class="tier-card">
+        <div class="name">SILVER</div>
+        <div class="min">100–300 box/bln</div>
+        <div class="sub">Extra 3% benefit · Prioritas stok Nataru</div>
+      </div>
+      <div class="tier-card">
+        <div class="name">GOLD</div>
+        <div class="min">300+ box/bln</div>
+        <div class="sub">Extra 5% benefit · Trip reward &amp; XL display</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="panel">
+    <h3><span class="dot pink"></span>Timeline &amp; Touchpoint CL</h3>
+    <table>
+      <tr><th>Minggu</th><th>Channel</th><th>Aktivitas</th><th>Output</th></tr>
+      <tr><td><span class="badge b-blue">Okt W3–W4</span></td><td>Pre-launch</td><td>Sosialisasi CL via sales motor &amp; WA blast: ajak mitra意向kan volume Q1</td><td>50 mitra意向</td></tr>
+      <tr><td><span class="badge b-purple">Nov W1</span></td><td>Sosmed</td><td>Pre-event CL: "Komitmen Bareng, Cuan Terus" series IG Reels + LinkedIn</td><td>Reach 10K · Form意向</td></tr>
+      <tr><td><span class="badge b-purple">Nov W2</span></td><td>Event</td><td><b>Partner Gathering &amp; CL Signing Day</b> — mini expo + business clinic + tanda tangan CL</td><td>80 mitra tanda tangan · Total CL Rp 500 jt</td></tr>
+      <tr><td><span class="badge b-purple">Nov W3</span></td><td>Sales Motor</td><td>Door-to-door untuk mitra yang belum ikut event · Tanda tangan CL individual</td><td>+30 mitra CL</td></tr>
+      <tr><td><span class="badge b-purple">Nov W4</span></td><td>Community</td><td>Pengumuman tier mitra di WA Group · Reward Bronze dikirim</td><td>100% tier terkomunikasikan</td></tr>
+      <tr><td><span class="badge b-orange">Des W1–W2</span></td><td>Harvest</td><td>Mitra Gold &amp; Silver dapat优先配送 alokasi minimum Nataru Pack</td><td>Stok mitra aman</td></tr>
+      <tr><td><span class="badge b-orange">Des W3</span></td><td>Monitoring</td><td>Cek progress volume komitmen 50% pertama (harusnya ≥ 30%)</td><td>Tracking sheet</td></tr>
+      <tr><td><span class="badge b-orange">Des W4</span></td><td>Wrap-up</td><td>Wrap-up akuisisi CL Q1 · Total: <b>Rp 750 jt / 120 mitra</b></td><td>Laporan Q4</td></tr>
+    </table>
+  </div>
+
+  <!-- COPY + CONTENT -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot orange"></span>Copy Sampel — Sosmed &amp; WA</h3>
+      <div class="copybox"><b>IG Reels Partner:</b><br>"Gak cerita tahan lampar order Nataru? Tanda tangan Commitment Letter POIPOI sekarang, amankan stok &amp; naik margin. Tandem bisa tunggu mereka yang belum siap komitmen."</div>
+      <div class="copybox"><b>WA Blast:</b><br>"Mitra POIPOI: daftar Commitment Letter Q1 di Nov Gathering, dapatkan extra 3% benefit &amp; prioritas alokasi Nataru Pack. Konfirmasi via WA ini."</div>
+      <div class="copybox"><b>LinkedIn (partner B2B):</b><br>"Plan your 2026 Q1 stock with POIPOI Commitment Letter. Lock volume, get margin boost."</div>
+    </div>
+    <div class="panel">
+      <h3><span class="dot green"></span>Asset List</h3>
+      <ul>
+        <li>Template Commitment Letter (PDF, 2 halaman)</li>
+        <li>Banner XL &amp; backdrop "CL Signing Day"</li>
+        <li>5-slide deck presentasi benefit CL</li>
+        <li>Tier card (Bronze/Silver/Gold) digital + cetak</li>
+        <li>Sertifikat mitra Gold</li>
+        <li>Welcome reward Bronze (merchandise POIPOI)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BUDGET + RISK -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot yellow"></span>Budget Estimasi</h3>
+      <ul>
+        <li>Produksi konten CL: Rp 10 jt</li>
+        <li>Partner Gathering (venue, konsumsi, dekor): Rp 75 jt</li>
+        <li>Tier reward Bronze/Silver/Gold: Rp 50 jt</li>
+        <li>Sales motor &amp; operasional door-to-door: Rp 20 jt</li>
+        <li>Sertifikat + merchandise Gold: Rp 15 jt</li>
+        <li><b>Total: ± Rp 170 jt</b></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="dot pink"></span>Risk &amp; Mitigasi</h3>
+      <ul>
+        <li><b>CL rendah:</b> sales motor follow-up 2x + bonus referal.</li>
+        <li><b>Mitra tidak capai komitmen:</b> reminder WA mingguan, dashboard progres.</li>
+        <li><b>Event low-attend:</b> registrasi wajib via WA Closi → 80% konfirmasi.</li>
+        <li><b>Salah volume komitmen:</b> sales training tentukan tier sesuai histori order.</li>
+        <li><b>Persaingan musim Nataru:</b> prioritaskan distributor Nataru, CL Q1 utamanya untuk distributor existing.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POIPOI Q4 Campaign Plan</title>
+<style>
+  :root{
+    --blue:#3FA9F5;
+    --blue-deep:#2E89D6;
+    --blue-soft:#D6ECFB;
+    --orange:#FF8A3D;
+    --orange-soft:#FFE3CC;
+    --pink:#E63A8E;
+    --pink-soft:#FFD6E7;
+    --green:#4CC38A;
+    --green-soft:#D5F2E2;
+    --yellow:#FFC93C;
+    --yellow-soft:#FFF1CC;
+    --purple:#9C6FE4;
+    --purple-soft:#E5D7F8;
+    --ink:#1F2937;
+    --ink-soft:#4B5563;
+    --line:#BFD9F2;
+    --bg:#EAF6FF;
+    --card:#FFFFFF;
+    --shadow:0 8px 24px rgba(47,137,214,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);
+            font-family:'Helvetica Neue','Segoe UI','Poppins',Arial,sans-serif;
+            color:var(--ink);
+            padding:32px;}
+  .slide{
+    width:1500px;
+    margin:0 auto;
+    background:var(--bg);
+    border-radius:28px;
+    padding:36px 40px 32px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:6px solid #BFD9F2;
+    border-radius:28px;
+    pointer-events:none;
+  }
+  /* Top meta */
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:18px;
+    color:var(--blue);
+    font-weight:600;
+  }
+  .chip{
+    border:2px solid #BFD9F2;
+    border-radius:999px;
+    padding:8px 22px;
+    background:#fff;
+    font-size:18px;
+    color:var(--blue);
+  }
+  /* Title */
+  .title{
+    text-align:center;
+    font-size:60px;
+    font-weight:800;
+    color:var(--ink);
+    letter-spacing:0.5px;
+    margin:6px 0 26px;
+  }
+  /* Card wrapper */
+  .panel{
+    background:var(--card);
+    border-radius:22px;
+    padding:26px 28px;
+    border:2px solid #E6F1FB;
+    box-shadow:var(--shadow);
+  }
+  /* Timeline grid */
+  .timeline{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:14px;
+    align-items:stretch;
+  }
+  .month-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:10px;
+  }
+  .month{
+    background:var(--card);
+    border:2px solid var(--blue);
+    color:var(--blue);
+    text-align:center;
+    padding:10px 0;
+    border-radius:14px;
+    font-size:26px;
+    font-weight:700;
+  }
+  .week-row{
+    display:grid;
+    grid-template-columns:160px repeat(12,1fr);
+    gap:8px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .week-row .empty{}
+  .week{
+    border:2px solid #BFD9F2;
+    color:var(--blue);
+    text-align:center;
+    padding:6px 0;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    background:#fff;
+  }
+  /* Channel row */
+  .row{
+    display:grid;
+    grid-template-columns:160px repeat(12,1fr);
+    gap:8px;
+    margin-bottom:12px;
+    align-items:stretch;
+  }
+  .label{
+    border:2px solid #BFD9F2;
+    border-radius:14px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:var(--ink);
+    font-size:20px;
+    padding:14px 6px;
+  }
+  .cell{
+    border-radius:14px;
+    padding:12px 8px;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1.25;
+    color:#fff;
+  }
+  .cell span{display:block;}
+  /* Cell color set */
+  .c-blue{background:var(--blue);}
+  .c-blue-soft{background:var(--blue-soft);color:var(--blue-deep);}
+  .c-orange{background:var(--orange);}
+  .c-orange-soft{background:var(--orange-soft);color:#B2540F;}
+  .c-pink{background:var(--pink);}
+  .c-pink-soft{background:var(--pink-soft);color:#A92164;}
+  .c-green{background:var(--green);}
+  .c-green-soft{background:var(--green-soft);color:#1F7A52;}
+  .c-yellow{background:var(--yellow);color:#7A5800;}
+  .c-purple{background:var(--purple);}
+  .c-purple-soft{background:var(--purple-soft);color:#5B3CA3;}
+  .c-empty{background:transparent;}
+  .cell .small{font-size:12px;font-weight:500;opacity:.95;}
+  /* Bottom summary */
+  .summary{
+    display:grid;
+    grid-template-columns:2.2fr 1fr 1fr;
+    gap:18px;
+    margin-top:22px;
+  }
+  .sum{
+    border-radius:22px;
+    padding:22px 26px;
+    color:#fff;
+    font-weight:700;
+  }
+  .sum.blue{background:var(--blue);}
+  .sum.orange{background:var(--orange);}
+  .sum.pink{background:var(--pink);}
+  .sum .pct{font-size:36px;line-height:1.1;}
+  .sum .ttl{font-size:22px;line-height:1.2;margin-top:4px;}
+  .sum .sub{font-size:14px;font-weight:500;opacity:.95;margin-top:6px;}
+  .legend{
+    margin-top:18px;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+  }
+  .legend i{
+    display:inline-block;
+    width:14px;height:14px;
+    border-radius:4px;
+    margin-right:6px;
+    vertical-align:-2px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="meta">
+    <span class="chip">Prepared by Brand &amp; Marketing POIPOI</span>
+    <span class="chip">Confidential</span>
+  </div>
+
+  <div class="title">Q4 Campaign</div>
+
+  <div class="panel">
+
+    <!-- Month header -->
+    <div class="month-row" style="grid-template-columns:160px repeat(3,1fr); display:grid; gap:14px; margin-bottom:10px;">
+      <div></div>
+      <div class="month">October</div>
+      <div class="month">November</div>
+      <div class="month">December</div>
+    </div>
+
+    <!-- Week header -->
+    <div class="week-row">
+      <div class="empty"></div>
+      <div class="week">W1</div><div class="week">W2</div><div class="week">W3</div><div class="week">W4</div>
+      <div class="week">W1</div><div class="week">W2</div><div class="week">W3</div><div class="week">W4</div>
+      <div class="week">W1</div><div class="week">W2</div><div class="week">W3</div><div class="week">W4</div>
+    </div>
+
+    <!-- CAMPAIGN row -->
+    <div class="row">
+      <div class="label">Campaign</div>
+      <div class="cell c-blue-soft" style="grid-column: span 8;"><span><b>“POIPOI Q4 Quest”</b><br>— Join BP Active Recruitment —</span></div>
+      <div class="cell c-purple-soft" style="grid-column: span 2;"><span><b>CL Closing</b></span></div>
+      <div class="cell c-orange" style="grid-column: span 2;"><span><b>POIPOI Nataru Pack</b></span></div>
+    </div>
+
+    <!-- SOCMED row -->
+    <div class="row">
+      <div class="label">SocMed</div>
+      <div class="cell c-pink-soft" style="grid-column: span 4;"><span><b>Ayo Gabung!</b><br>BP Onboarding Series<br><span class="small">IG / YouTube / WhatsApp</span></span></div>
+      <div class="cell c-blue" style="grid-column: span 4;"><span><b>Komitmen Bareng, Cuan Terus</b><br>Partner Testimonial + Edukasi Bisnis<br><span class="small">IG Reels / LinkedIn</span></span></div>
+      <div class="cell c-orange-soft" style="grid-column: span 4;"><span><b>Teman Seru Liburan!</b><br>NATARU Storytelling<br><span class="small">IG / TikTok / YouTube Shorts</span></span></div>
+    </div>
+
+    <!-- EVENTS row -->
+    <div class="row">
+      <div class="label">Events</div>
+      <div class="cell c-green-soft" style="grid-column: span 4;"><span><b>BP Onboarding Day</b><br>2 kota — school sampling + workshop partner<br><span class="small">Oct W2 &amp; W4</span></span></div>
+      <div class="cell c-purple-soft" style="grid-column: span 4;"><span><b>Partner Gathering &amp; CL Signing</b><br>Mini expo + business clinic<br><span class="small">Nov W2</span></span></div>
+      <div class="cell c-pink-soft" style="grid-column: span 4;"><span><b>POIPOI Nataru School Fair</b><br>Sampling + POIPOI Playground<br><span class="small">Dec W1–W2</span></span></div>
+    </div>
+
+    <!-- COMMUNITY row -->
+    <div class="row">
+      <div class="label">Community</div>
+      <div class="cell c-blue-soft" style="grid-column: span 3;"><span><b>School Parents Pilot</b><br><span class="small">3 sekolah, 150 ortu</span></span></div>
+      <div class="cell c-green-soft" style="grid-column: span 4;"><span><b>Partner Online Community</b><br>WhatsApp Group<br><span class="small">Edukasi margin, promo, display</span></span></div>
+      <div class="cell c-yellow" style="grid-column: span 3;"><span><b>VIP Parents Activation</b><br>Workshop + hampers Nataru<br><span class="small">Dec W3</span></span></div>
+      <div class="cell c-blue-soft" style="grid-column: span 2;"><span><b>Nataru Sharing</b></span></div>
+    </div>
+
+    <!-- KOC / B2B row -->
+    <div class="row">
+      <div class="label">KOC / B2B</div>
+      <div class="cell c-blue-soft" style="grid-column: span 4;"><span><b>15 KOC Parent-Influencer</b><br>Unboxing Snack 25g &amp; Cereal Bar<br><span class="small">IG / TikTok nano–micro</span></span></div>
+      <div class="cell c-pink-soft" style="grid-column: span 4;"><span><b>10 KOC + B2B Outreach</b><br>Co-branding proposal<br><span class="small">Sekolah, bimbel, kantor</span></span></div>
+      <div class="cell c-green-soft" style="grid-column: span 4;"><span><b>12 Corporate Hampers POIPOI</b><br>B2B hampers Nataru<br><span class="small">Co. gift, school gift, event organizer</span></span></div>
+    </div>
+
+    <!-- Bottom summary -->
+    <div class="summary">
+      <div class="sum blue">
+        <div class="pct">70% Focused on Kids</div>
+        <div class="ttl">Product Highlights: Snack 25g (5 rasa) &amp; Cereal Bar 15g (2 rasa)</div>
+        <div class="sub">Tone: playful di luar (kemasan, karakter, konten anak) | edukatif untuk ortu (gizi, parenting)</div>
+      </div>
+      <div class="sum orange">
+        <div class="pct">20% Focused on Partner</div>
+        <div class="ttl">Join BP, Commitment Letter &amp; Aktivasi B2B</div>
+        <div class="sub">Pipeline: rekrut Okt → lock-in Nov → harvest Des</div>
+      </div>
+      <div class="sum pink">
+        <div class="pct">10% Focused on Seasonal</div>
+        <div class="ttl">POIPOI Nataru Pack + Hampers</div>
+        <div class="sub">Des W1–W4 — puncak momentum liburan sekolah</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

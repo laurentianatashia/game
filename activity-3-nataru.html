@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POIPOI Q4 — Activity Detail: Program NATARU</title>
+<style>
+  :root{
+    --blue:#3FA9F5;
+    --blue-deep:#2E89D6;
+    --blue-soft:#D6ECFB;
+    --orange:#FF8A3D;
+    --orange-soft:#FFE3CC;
+    --pink:#E63A8E;
+    --pink-soft:#FFD6E7;
+    --green:#4CC38A;
+    --green-soft:#D5F2E2;
+    --yellow:#FFC93C;
+    --yellow-soft:#FFF1CC;
+    --purple:#9C6FE4;
+    --purple-soft:#E5D7F8;
+    --ink:#1F2937;
+    --ink-soft:#4B5563;
+    --bg:#EAF6FF;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);font-family:'Helvetica Neue','Segoe UI','Poppins',Arial,sans-serif;color:var(--ink);padding:32px;}
+  .slide{width:1500px;margin:0 auto;background:var(--bg);border-radius:28px;padding:36px 40px 32px;box-shadow:0 8px 24px rgba(47,137,214,0.10);position:relative;overflow:hidden;}
+  .slide::before{content:"";position:absolute;inset:0;border:6px solid #BFD9F2;border-radius:28px;pointer-events:none;}
+  .meta{display:flex;justify-content:space-between;margin-bottom:18px;color:var(--blue);font-weight:600;}
+  .chip{border:2px solid #BFD9F2;border-radius:999px;padding:8px 22px;background:#fff;font-size:18px;color:var(--blue);}
+  .title{text-align:center;font-size:54px;font-weight:800;color:var(--orange);letter-spacing:0.5px;margin:6px 0 8px;}
+  .sub{text-align:center;color:var(--ink-soft);font-size:20px;margin-bottom:24px;font-weight:500;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px;}
+  .kpi{background:var(--card);border-radius:20px;padding:22px;text-align:center;border:2px solid #E6F1FB;}
+  .kpi .num{font-size:42px;font-weight:800;color:var(--orange);line-height:1;}
+  .kpi .lbl{font-size:14px;color:var(--ink-soft);margin-top:6px;}
+  .panel{background:var(--card);border-radius:22px;padding:24px 28px;border:2px solid #E6F1FB;box-shadow:0 8px 24px rgba(47,137,214,0.10);margin-bottom:18px;}
+  .panel h3{color:var(--blue-deep);font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .panel h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--blue);}
+  .panel h3 .dot.orange{background:var(--orange);}
+  .panel h3 .dot.green{background:var(--green);}
+  .panel h3 .dot.pink{background:var(--pink);}
+  .panel h3 .dot.purple{background:var(--purple);}
+  .panel h3 .dot.yellow{background:var(--yellow);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+  ul{padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7;}
+  ul li{margin-bottom:6px;}
+  ul li b{color:var(--blue-deep);}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{background:var(--orange);color:#fff;padding:10px;text-align:left;font-size:14px;}
+  td{padding:10px;border-bottom:1px solid #E6F1FB;color:var(--ink);}
+  tr:nth-child(even){background:#FFF5EE;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;}
+  .b-orange{background:var(--orange);}
+  .b-pink{background:var(--pink);}
+  .b-yellow{background:var(--yellow);color:#5b4400;}
+  .copybox{background:#FFF5EE;border-left:4px solid var(--orange);padding:14px 18px;border-radius:10px;font-size:15px;color:var(--ink);line-height:1.6;}
+  .copybox b{color:var(--blue-deep);}
+  .pack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;}
+  .pack-card{background:linear-gradient(135deg,#FFF5EE,#FFE3CC);border:2px solid var(--orange);border-radius:16px;padding:18px;}
+  .pack-card .name{font-weight:800;color:var(--orange);font-size:18px;margin-bottom:6px;}
+  .pack-card .sub{font-size:13px;color:var(--ink-soft);margin-bottom:8px;}
+  .pack-card ul{padding-left:18px;}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="meta">
+    <span class="chip">Prepared by Brand &amp; Marketing POIPOI</span>
+    <span class="chip">Confidential</span>
+  </div>
+
+  <div class="title">Activity 3 — Program NATARU</div>
+  <div class="sub">"POIPOI Nataru Pack — Teman Seru Liburan Sekolah!" — Harvest momentum Des</div>
+
+  <!-- KPI ROW -->
+  <div class="grid">
+    <div class="kpi"><div class="num">3</div><div class="lbl">Pack Nataru (Bundling)</div></div>
+    <div class="kpi"><div class="num">20+</div><div class="lbl">Sekolah Event Nataru</div></div>
+    <div class="kpi"><div class="num">50K</div><div class="lbl">Reach Sosmed Nataru</div></div>
+    <div class="kpi"><div class="num">10%</div><div class="lbl">Share of Voice Q4</div></div>
+  </div>
+
+  <!-- OBJECTIVE + MECHANIC -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot"></span>Objective</h3>
+      <ul>
+        <li>Push <b>consumer pull</b> peak season liburan sekolah Des.</li>
+        <li>Naikkan <b>sell-out</b> di mitra existing lewat bundling Nataru.</li>
+        <li>Strengthen <b>brand awareness</b> POIPOI di keluarga muda (anak + ortu).</li>
+        <li>Repetitor keluarga di momentum <b>gift-giving</b> Nataru (kolega, tetangga, sekolah).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="dot orange"></span>Mekanik Program</h3>
+      <ul>
+        <li>Lunani <b>3 POIPOI Nataru Pack</b> — bundle SKU dengan kemasan seasonal.</li>
+        <li>Diskon <b>15%</b> dari harga satuan jika beli paket.</li>
+        <li>POIPOI Playground di sekolah: games + sampling + giveaway.</li>
+        <li>Konten storytelling Nataru: tradisi liburan keluarga + POIPOI di dalamnya.</li>
+        <li>Sweepstakes: beli 3 pack, ikut undian trip liburan Nataru.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PACK STRUCTURE -->
+  <div class="panel">
+    <h3><span class="dot yellow"></span>3 POIPOI Nataru Pack</h3>
+    <div class="pack">
+      <div class="pack-card">
+        <div class="name">PACK SANTA MINI</div>
+        <div class="sub">Rp 25.000 · isian 3 snack 25g + 1 cereal bar</div>
+        <ul>
+          <li>Snack Milky + Beef n Cheese + Vegie</li>
+          <li>Cereal Bar Strawberry</li>
+          <li>Kemasan pouch Natal</li>
+        </ul>
+      </div>
+      <div class="pack-card">
+        <div class="name">PACK FAMILY</div>
+        <div class="sub">Rp 65.000 · 6 snack 25g + 2 cereal bar + sticker</div>
+        <ul>
+          <li>5 snack rasa semua 25g</li>
+          <li>2 Cereal Bar (Cokelat &amp; Strawberry)</li>
+          <li>Sticker karakter POIPOI Natal</li>
+        </ul>
+      </div>
+      <div class="pack-card">
+        <div class="name">PACK GIFT BIG</div>
+        <div class="sub">Rp 120.000 · 10 snack + 4 cereal + pouch exclusive</div>
+        <ul>
+          <li>10 Snack 25g mix rasa</li>
+          <li>4 Cereal Bar mix</li>
+          <li>Goodie pouch Natal + kartu ucapan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="panel">
+    <h3><span class="dot pink"></span>Timeline &amp; Touchpoint NATARU</h3>
+    <table>
+      <tr><th>Minggu</th><th>Channel</th><th>Aktivitas</th><th>Output</th></tr>
+      <tr><td><span class="badge b-pink">Nov W3–W4</span></td><td>Pre-launch</td><td>Teaser "POIPOI Nataru Pack coming soon" di IG/TikTok · Mulai produksi kemasan seasonal</td><td>Awareness awal</td></tr>
+      <tr><td><span class="badge b-orange">Des W1</span></td><td>Sosmed</td><td>Launch "Teman Seru Liburan Sekolah!" · IG Reels keluarga + POIPOI Nataru Pack</td><td>Reach 30K</td></tr>
+      <tr><td><span class="badge b-orange">Des W1–W2</span></td><td>Event</td><td><b>POIPOI Nataru School Fair</b> — 20 sekolah kota utama: sampling + POIPOI Playground + games</td><td>20 sekolah · 10K siswa</td></tr>
+      <tr><td><span class="badge b-orange">Des W2</span></td><td>KOC</td><td>20 KOC parent-influencer unboxing Nataru Pack · Sweepstakes push</td><td>30 konten KOC</td></tr>
+      <tr><td><span class="badge b-orange">Des W3</span></td><td>Community</td><td>VIP Parents Activation: workshop "Kreasi Hampers POIPOI" + bagi-bagi Nataru Pack</td><td>50 ortu VIP</td></tr>
+      <tr><td><span class="badge b-orange">Des W3</span></td><td>Sosmed</td><td>Konten "Momen Natal Keluarga POIPOI" — kolab KOC + UGC families</td><td>Reach 50K</td></tr>
+      <tr><td><span class="badge b-orange">Des W4</span></td><td>Sweepstakes</td><td>Pengundian trip liburan Nataru · Pengumuman di IG Live</td><td>5.000 peserta</td></tr>
+      <tr><td><span class="badge b-yellow">Des W4</span></td><td>Wrap-up</td><td>Evaluasi sell-out Nataru Pack · Laporan ke manajemen</td><td>Sales +20% MoM</td></tr>
+    </table>
+  </div>
+
+  <!-- COPY + ASSETS -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot green"></span>Copy Sampel — Sosmed</h3>
+      <div class="copybox"><b>IG Reels 1 (Teasing):</b><br>"Sstt... POIPOI punya kejutan Natal! Tungguin di bulan Desember ya. POIPOI Nataru Pack — Teman Seru Liburan Sekolah! 🎄🍪🥣"</div>
+      <div class="copybox"><b>IG Reels Launch:</b><br>"Liburan sekolah jadi makin seru sama POIPOI Nataru Pack! 3 pilihan: Santa Mini, Family, dan Gift Big. Beli sekarang, ikut undian trip liburan Natal."</div>
+      <div class="copybox"><b>TikTok Hashtag Challenge:</b><br>"#POIPOINataruPack #TemanSeruLiburan — share momen liburan keluarga kamu + POIPOI Nataru Pack, hadiah jutaan rupiah."</div>
+      <div class="copybox"><b>WA Parent Community:</b><br>"Ibu-ibu, siapkan hampers Natal praktis &amp; sehat: POIPOI Nataru Pack. Mulai Rp 25.000. Bisa diantar ke rumah."</div>
+    </div>
+    <div class="panel">
+      <h3><span class="dot purple"></span>Asset List</h3>
+      <ul>
+        <li>Desain 3 POIPOI Nataru Pack (kemasan seasonal)</li>
+        <li>Sticker &amp; kartu ucapan Natal</li>
+        <li>Video 60 detik storytelling Nataru</li>
+        <li>10 IG Reels (pre-launch + launch + harvest)</li>
+        <li>TikTok hashtag challenge kit</li>
+        <li>Display Nataru di point of sale (standing banner, poster)</li>
+        <li>POIPOI Playground kit (spanduk, banner, backdrop photobooth)</li>
+        <li>Merchandise Natal (gantungan kunci, pouch)</li>
+        <li>Landing page sweepstakes</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BUDGET + RISK -->
+  <div class="row2">
+    <div class="panel">
+      <h3><span class="dot yellow"></span>Budget Estimasi</h3>
+      <ul>
+        <li>Produksi Nataru Pack (kemasan seasonal): Rp 80 jt</li>
+        <li>Produksi konten &amp; ads Nataru: Rp 30 jt</li>
+        <li>Nataru School Fair (20 sekolah): Rp 120 jt</li>
+        <li>VIP Parents Activation: Rp 25 jt</li>
+        <li>Sweepstakes hadiah trip: Rp 30 jt</li>
+        <li>Merchandise &amp; dekor seasonal: Rp 35 jt</li>
+        <li><b>Total: ± Rp 320 jt</b></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="dot pink"></span>Risk &amp; Mitigasi</h3>
+      <ul>
+        <li><b>Stok Nataru Pack kurang:</b> buffer produksi 30% di gudang.</li>
+        <li><b>Sekolah tolak event:</b> mulai negosiasi Nov W2, siapkan surat izin resmi.</li>
+        <li><b>Engagement sosmed rendah:</b> kolab KOC nano-micro + boost ads 2 minggu.</li>
+        <li><b>Sweepstakes sepi:</b> belanja min. 1 Nataru Pack = 1 kupon, push via WA community.</li>
+        <li><b>Cuaca / libur panjang:</b> virtual event backup untuk konten live.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
