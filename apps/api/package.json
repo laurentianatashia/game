@@ -17,6 +17,7 @@
     "@fastify/jwt": "^8.0.0",
     "@fastify/rate-limit": "^9.0.0",
     "@prisma/client": "^5.10.0",
+    "@threadwave/queues": "workspace:^",
     "@threadwave/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.3.0",
