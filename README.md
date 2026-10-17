@@ -2,9 +2,21 @@
 
 KOC network (10.000 manusia nyata) + AI brand assistant untuk Threads.
 
-**Phase:** 0 — Foundation Engine
+**Phase:** 1 — KOC Network + Brief + AI Draft
 **Spec:** [docs/superpowers/specs/2026-10-16-threadwave-design.md](docs/superpowers/specs/2026-10-16-threadwave-design.md)
-**Plan:** [docs/superpowers/plans/2026-10-16-threadwave-phase0-foundation.md](docs/superpowers/plans/2026-10-16-threadwave-phase0-foundation.md)
+**Plan Phase 0:** [docs/superpowers/plans/2026-10-16-threadwave-phase0-foundation.md](docs/superpowers/plans/2026-10-16-threadwave-phase0-foundation.md)
+**Plan Phase 1:** [docs/superpowers/plans/2026-10-17-threadwave-phase1-koc-brief-ai.md](docs/superpowers/plans/2026-10-17-threadwave-phase1-koc-brief-ai.md)
+**Testing guide:** [docs/PHASE1-TESTING.md](docs/PHASE1-TESTING.md)
+
+## What's in Phase 1
+
+- KOC CRUD + 6 cluster segmentation
+- Brief creation dengan cluster targeting
+- AI draft generation (GPT-4 Turbo) per KOC
+- Approval queue (approve / reject / request revision)
+- KOC dashboard (copy approved drafts, mark as posted)
+- Compliance logging untuk semua actions
+- Seed 10 sample KOC untuk testing
 
 ## Stack
 
