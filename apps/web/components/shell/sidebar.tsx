@@ -4,6 +4,10 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/dashboard", label: "Overview" },
+  { href: "/dashboard/koc", label: "KOC Network" },
+  { href: "/dashboard/briefs", label: "Briefs" },
+  { href: "/dashboard/approvals", label: "Approvals" },
+  { href: "/dashboard/my-drafts", label: "My Drafts" },
   { href: "/dashboard/settings", label: "Settings" },
   { href: "/dashboard/compliance", label: "Compliance" },
 ];
