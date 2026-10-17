@@ -6,6 +6,7 @@ import healthRoutes from "./routes/health.js";
 import authRoutes from "./routes/auth.js";
 import settingsRoutes from "./routes/settings.js";
 import complianceRoutes from "./routes/compliance.js";
+import kocRoutes from "./routes/koc.js";
 import { logger } from "./lib/logger.js";
 
 export async function buildServer() {
@@ -24,6 +25,7 @@ export async function buildServer() {
   await app.register(authRoutes);
   await app.register(settingsRoutes);
   await app.register(complianceRoutes);
+  await app.register(kocRoutes);
 
   return app;
 }
