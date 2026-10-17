@@ -67,3 +67,78 @@ model KillSwitch {
   activatedAt DateTime?
   deactivatedAt DateTime?
 }
+
+model Koc {
+  id              String   @id @default(cuid())
+  handle          String   @unique
+  displayName     String
+  bio             String?
+  avatarUrl       String?
+  cluster         String
+  tier            String   @default("nano")
+  followersCount  Int      @default(0)
+  threadsUrl      String?
+  verified        Boolean  @default(false)
+  active          Boolean  @default(true)
+  rating          Float    @default(0)
+  approvedPosts   Int      @default(0)
+  kycData         Json?
+  joinedAt        DateTime @default(now())
+  lastActiveAt    DateTime?
+
+  drafts          Draft[]
+
+  @@index([cluster])
+  @@index([tier])
+  @@index([active])
+}
+
+model Brief {
+  id              String   @id @default(cuid())
+  title           String
+  objective       String
+  description     String
+  targetClusters  String[]
+  targetTier      String?
+  startDate       DateTime
+  endDate         DateTime
+  status          String   @default("draft")
+  budgetPerKoc    Float    @default(0)
+  totalBudget     Float    @default(0)
+  createdBy       String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  drafts          Draft[]
+
+  @@index([status])
+  @@index([startDate])
+  @@index([endDate])
+}
+
+model Draft {
+  id              String   @id @default(cuid())
+  briefId         String
+  kocId           String
+  cluster         String
+  rawDraft        String
+  adaptedDraft    String?
+  finalDraft      String?
+  status          String   @default("pending_generation")
+  rejectionReason String?
+  generationError String?
+  postedUrl       String?
+  postedAt        DateTime?
+  approvedBy      String?
+  approvedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  brief           Brief    @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  koc             Koc      @relation(fields: [kocId], references: [id], onDelete: Cascade)
+
+  @@index([briefId])
+  @@index([kocId])
+  @@index([status])
+  @@index([cluster])
+}
