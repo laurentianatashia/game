@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POIPOI × Youvit Collab Deck — 11.11 Launch</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css" id="theme">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css">
+
+<style>
+  /* ====== POIPOI × Youvit Brand Theme ====== */
+  :root {
+    --poipoi-cream:   #FFF8EC;
+    --poipoi-brown:   #8B4A2B;
+    --poipoi-pink:    #F5A0B5;
+    --youvit-orange:  #FF9F4A;
+    --youvit-blue:    #A8D8EA;
+    --cta-purple:     #7B61FF;
+    --navy:           #1A1A40;
+    --gold:           #E8B340;
+    --dark-bg:        #0F0F23;
+  }
+
+  .reveal-viewport { background: var(--poipoi-cream); }
+
+  .reveal {
+    font-family: 'Nunito', 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--navy);
+  }
+
+  .reveal .slides {
+    text-align: left;
+  }
+
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    text-transform: none;
+  }
+
+  .reveal h1 { font-size: 2.6em; line-height: 1.1; margin-bottom: 0.4em; }
+  .reveal h2 { font-size: 1.8em; line-height: 1.15; margin-bottom: 0.5em; }
+  .reveal h3 { font-size: 1.25em; line-height: 1.2; margin-bottom: 0.4em; }
+  .reveal h4 { font-size: 1.05em; line-height: 1.3; margin-bottom: 0.3em; }
+
+  .reveal p, .reveal li {
+    font-size: 0.85em;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+
+  .reveal section { padding: 20px 40px; }
+
+  /* Brand badge */
+  .brand-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.45em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Cover slide */
+  .slide-cover {
+    background: linear-gradient(135deg, var(--poipoi-cream) 0%, #FFE4B8 100%);
+    text-align: center;
+    padding: 40px;
+  }
+
+  .cover-eyebrow {
+    color: var(--poipoi-brown);
+    font-size: 0.45em;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-size: 2.4em;
+    font-weight: 900;
+    line-height: 1.05;
+    margin: 12px auto;
+    color: var(--navy);
+    max-width: 900px;
+  }
+
+  .cover-x {
+    display: inline-block;
+    font-size: 0.7em;
+    color: var(--cta-purple);
+    margin: 0 18px;
+    vertical-align: middle;
+  }
+
+  .cover-tagline {
+    font-size: 1em;
+    color: var(--navy);
+    opacity: 0.75;
+    margin: 20px auto 0;
+    font-style: italic;
+    max-width: 700px;
+  }
+
+  .cover-meta {
+    margin-top: 32px;
+    font-size: 0.4em;
+    color: var(--navy);
+    opacity: 0.5;
+    letter-spacing: 0.05em;
+  }
+
+  /* Section dividers */
+  .section-divider {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 60px;
+  }
+
+  .section-divider h1 {
+    color: white;
+    font-size: 2.2em;
+    margin: 12px 0;
+  }
+
+  .section-divider .section-number {
+    color: var(--gold);
+    font-size: 0.45em;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+  }
+
+  /* Card / panel */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(26, 26, 64, 0.08);
+    border-top: 4px solid var(--poipoi-brown);
+  }
+
+  .card.youvit { border-top-color: var(--youvit-orange); }
+  .card.collab { border-top-color: var(--cta-purple); }
+  .card.gold   { border-top-color: var(--gold); }
+
+  .card h4 {
+    color: var(--poipoi-brown);
+    margin: 0 0 12px;
+    font-size: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card.youvit h4 { color: var(--youvit-orange); }
+  .card.collab h4 { color: var(--cta-purple); }
+  .card.gold h4   { color: var(--gold); }
+
+  .card ul {
+    margin: 8px 0;
+    padding-left: 18px;
+  }
+
+  .card ul li {
+    font-size: 0.78em;
+    margin-bottom: 6px;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: var(--navy);
+    color: white;
+    padding: 22px 28px;
+    border-radius: 14px;
+    margin: 18px 0;
+    font-size: 0.78em;
+    border-left: 5px solid var(--gold);
+  }
+
+  .highlight-box.gold   { background: var(--gold); color: var(--navy); border-left-color: var(--navy); }
+  .highlight-box.purple { background: var(--cta-purple); border-left-color: var(--poipoi-pink); }
+  .highlight-box.orange { background: var(--youvit-orange); border-left-color: var(--youvit-blue); }
+
+  /* Stat box */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .stat {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(26, 26, 64, 0.08);
+  }
+
+  .stat .stat-number {
+    display: block;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--poipoi-brown);
+    line-height: 1.1;
+  }
+
+  .stat .stat-label {
+    display: block;
+    font-size: 0.65em;
+    color: var(--navy);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* Table */
+  .reveal table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.65em;
+    margin: 16px 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26, 26, 64, 0.06);
+  }
+
+  .reveal th {
+    background: var(--navy);
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.06em;
+  }
+
+  .reveal td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #EEE;
+    color: var(--navy);
+  }
+
+  .reveal tr:last-child td { border-bottom: none; }
+
+  .reveal tr.highlight td {
+    background: linear-gradient(90deg, rgba(232, 179, 64, 0.1) 0%, transparent 100%);
+    font-weight: 700;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 24px 0 12px;
+  }
+
+  .timeline-day {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(26, 26, 64, 0.06);
+    font-size: 0.55em;
+    border-top: 4px solid var(--cta-purple);
+  }
+
+  .timeline-day.hot    { border-top-color: var(--youvit-orange); background: linear-gradient(180deg, rgba(255, 159, 74, 0.1) 0%, white 50%); }
+  .timeline-day.peak   { background: var(--navy); color: white; border-top: 4px solid var(--gold); }
+  .timeline-day.peak strong { color: var(--gold); }
+
+  .timeline-day .day-num {
+    display: block;
+    font-size: 1.6em;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .timeline-day .day-name {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* Slide number */
+  .reveal .slide-number {
+    color: var(--poipoi-brown);
+    opacity: 0.4;
+    font-size: 0.5em;
+  }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Pill / chip */
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.6em;
+    font-weight: 700;
+    margin: 2px 4px 2px 0;
+  }
+
+  .pill.brown   { background: var(--poipoi-brown); color: white; }
+  .pill.orange  { background: var(--youvit-orange); color: white; }
+  .pill.purple  { background: var(--cta-purple); color: white; }
+  .pill.gold    { background: var(--gold); color: var(--navy); }
+  .pill.blue    { background: var(--youvit-blue); color: var(--navy); }
+  .pill.outline { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+
+  /* Variant box for product pairing */
+  .product-pair {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: center;
+    margin: 16px 0;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(26, 26, 64, 0.08);
+    text-align: center;
+  }
+
+  .product-card.poipoi { border-top: 5px solid var(--poipoi-brown); }
+  .product-card.youvit { border-top: 5px solid var(--youvit-orange); }
+
+  .product-card .product-sku {
+    font-size: 0.6em;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--poipoi-brown);
+    margin-bottom: 8px;
+  }
+
+  .product-card.youvit .product-sku { color: var(--youvit-orange); }
+
+  .product-card .product-name {
+    font-size: 1.2em;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .product-card .product-desc {
+    font-size: 0.75em;
+    color: var(--navy);
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
+  .product-card .product-price {
+    margin-top: 14px;
+    font-size: 1.1em;
+    font-weight: 800;
+    color: var(--cta-purple);
+  }
+
+  .pair-x {
+    font-size: 2.2em;
+    font-weight: 900;
+    color: var(--cta-purple);
+  }
+
+  /* Footer / progress */
+  .reveal .progress {
+    background: rgba(26, 26, 64, 0.1);
+    height: 4px;
+  }
+
+  .reveal .progress span {
+    background: linear-gradient(90deg, var(--poipoi-brown), var(--youvit-orange), var(--gold));
+  }
+
+  /* Closing slide */
+  .slide-closing {
+    background: linear-gradient(135deg, var(--navy) 0%, #2A1F4D 100%);
+    color: white;
+    text-align: center;
+    padding: 60px;
+  }
+
+  .slide-closing h1 {
+    color: white;
+    font-size: 2.4em;
+    margin-bottom: 24px;
+  }
+
+  .slide-closing .cta-big {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 18px 42px;
+    border-radius: 40px;
+    font-weight: 800;
+    margin-top: 32px;
+    font-size: 1.1em;
+  }
+
+  .slide-closing .contact {
+    margin-top: 40px;
+    font-size: 0.7em;
+    opacity: 0.7;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- =========================================================
+     SECTION 0 — COVER
+=========================================================== -->
+<section class="slide-cover" data-background-color="#FFF8EC">
+  <div class="cover-eyebrow">Co-branded Campaign · November 2026</div>
+
+  <h1 class="cover-title">
+    POIPOI <span class="cover-x">×</span> Youvit
+  </h1>
+
+  <p class="cover-tagline">
+    "Complete Your Kids' Daily Routine"<br>
+    The 11.11 Double Date Launch
+  </p>
+
+  <div class="cover-meta">
+    Marketing Collab Brief v1.0 · 28 Oktober 2026 — 13 November 2026<br>
+    Prepared for joint review · POIPOI Marketing × Youvit CBE
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 1 — AGENDA
+=========================================================== -->
+<section>
+  <span class="brand-badge">01 · Agenda</span>
+  <h2>Apa yang akan kita bahas</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>01 — Purpose & Goals</h4>
+      <p>Mengapa kolab ini relevan, target angka & KPI</p>
+    </div>
+    <div class="card">
+      <h4>02 — Collaboration Design</h4>
+      <p>3 aktivitas utama: sample, bundle, affiliate</p>
+    </div>
+    <div class="card colab">
+      <h4>03 — 11.11 Mechanics</h4>
+      <p>Heavy selling day: 6 flash slot & double date marathon</p>
+    </div>
+    <div class="card gold">
+      <h4>04 — Budget & ROI</h4>
+      <p>Co-funding scheme, total investment, projected outcome</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 2 — PURPOSE
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 02</div>
+  <h1>Purpose & Goals</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    Mengapa POIPOI & Youvit cocok berkolaborasi & apa yang ingin kita capai
+  </p>
+</section>
+
+<!-- Slide: Why this collab -->
+<section>
+  <span class="brand-badge">02.1 · Strategic Rationale</span>
+  <h2>Mengapa POIPOI × Youvit adalah padanan sempurna</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>The synergy</h3>
+      <p>POIPOI Cereal Bar (sarapan sehat) + Youvit vitamin harian = <strong>duo harian anak aktif Indonesia</strong>.</p>
+      <p>Target market yang sama: <strong>orang tua modern urban dengan anak usia 3–12 tahun</strong>, sadar kesehatan, aktif secara digital, namun value-conscious.</p>
+      <p>Cross-promo = customer satu brand menjadi customer brand partner, dengan <strong>cost of acquisition 60–70% lebih rendah</strong> dibanding akuisisi customer baru.</p>
+    </div>
+
+    <div class="product-pair" style="grid-template-columns: 1fr; gap: 12px;">
+      <div class="product-card poipoi">
+        <div class="product-sku">POIPOI</div>
+        <div class="product-name">Sarapan Enak</div>
+        <div class="product-desc">Cereal bar sehat, snack on-the-go untuk anak & keluarga</div>
+      </div>
+      <div style="font-size: 1.6em; text-align: center; color: var(--cta-purple);">+</div>
+      <div class="product-card youvit">
+        <div class="product-sku">YOUVIT</div>
+        <div class="product-name">Tubuh Sehat</div>
+        <div class="product-desc">Vitamin harian: Multivitamin Gummy, Vitamin D, Curcuma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Goals & KPI -->
+<section>
+  <span class="brand-badge">02.2 · KPI Targets</span>
+  <h2>Target angka campagne</h2>
+
+  <h3 style="margin-top: 12px;">November 2026 · 1 bulan total kolab</h3>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <span class="stat-number">800–1.5K</span>
+      <span class="stat-label">Bundle Sold</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">500–1K</span>
+      <span class="stat-label">New Customer</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">500K–1M</span>
+      <span class="stat-label">Total Reach</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">2.5×</span>
+      <span class="stat-label">Min. ROAS</span>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Primary Goal:</strong> Heavy selling terjadi di <strong>11 November 2026</strong> — 70% dari total bundle sold harus jatuh di 11–12 Nov. Flash F4 jam 20.00–22.00 adalah headline event dengan target <strong>1.111 box dalam 2 jam</strong>.
+  </div>
+
+  <p style="margin-top: 18px;">
+    <span class="pill brown">Heavy 11.11</span>
+    <span class="pill orange">7-Day Warm-up</span>
+    <span class="pill purple">Database Growth</span>
+    <span class="pill gold">Co-branded Reach</span>
+  </p>
+</section>
+
+<!-- =========================================================
+     SECTION 3 — COLLABORATION DESIGN
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 03</div>
+  <h1>Collaboration Design</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    3 aktivitas utama yang saling melengkapi di sepanjang November
+  </p>
+</section>
+
+<!-- Slide: 3 Activities Overview -->
+<section>
+  <span class="brand-badge">03.1 · Three Pillars</span>
+  <h2>Tiga aktivitas kolab utama</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Activity 1</h4>
+      <h3>Sample Distribution</h3>
+      <p style="font-size: 0.78em;">Penempelan sample POIPOI di setiap pembelian SKU Youvit tertentu.</p>
+      <p style="font-size: 0.7em; color: var(--youvit-orange);"><strong>Target: 1.000–3.000 sample terkirim</strong></p>
+    </div>
+
+    <div class="card youvit">
+      <h4>Activity 2</h4>
+      <h3>Cross-Selling Bundle</h3>
+      <p style="font-size: 0.78em;">Add-on harga spesial di checkout OS Youvit & POIPOI untuk pembelian pasangan.</p>
+      <p style="font-size: 0.7em; color: var(--youvit-orange);"><strong>Target: 8–15% add-on take rate</strong></p>
+    </div>
+
+    <div class="card collab" style="grid-column: span 2;">
+      <h4>Activity 3</h4>
+      <h3>Affiliate & Content Collaboration</h3>
+      <p style="font-size: 0.78em;">20 affiliator (14 micro + 4 mid + 2 macro) untuk konten kolab parenting. 1 video kolab + review/trial oleh mom creators.</p>
+      <p style="font-size: 0.7em; color: var(--cta-purple);"><strong>Target: 500K–1M reach & 300–600 affiliate-driven sales</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Activity 1 Detail - Sample Distribution -->
+<section>
+  <span class="brand-badge">03.2 · Activity 1</span>
+  <h2>Sample Distribution</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Mekanisme</h3>
+      <ul>
+        <li>Customer order SKU Youvit di official store</li>
+        <li>Sistem auto-add sample POIPOI gratis ke keranjang</li>
+        <li>Sample POS terpisah / disisipkan dalam box Youvit di warehouse</li>
+        <li>Tracking: POIPOI kirim sample batch ke gudang Youvit (atau via 3PL co-packing)</li>
+        <li>Tiap sample di-pack dengan flyer kecil + QR ke official store POIPOI</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Spesifikasi</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>SKU Youvit eligible</td><td>Multivitamin Gummy, Vitamin D, Multivitamin, Curcuma</td></tr>
+        <tr><td>Sample POIPOI</td><td>Cereal Bar sachet/box kecil</td></tr>
+        <tr><td>Volume alokasi</td><td>3–5% dari total order Youvit SKU eligible (~1.000–3.000 sample/bulan)</td></tr>
+        <tr><td>Periode</td><td>November 2026 (atau tie-in 11.11)</td></tr>
+        <tr><td>Cost</td><td>POIPOI tanggung: cost of sample goods</td></tr>
+      </table>
+
+      <div class="highlight-box orange" style="margin-top: 18px;">
+        <strong>Objective:</strong> Mendorong product trial & memperkenalkan POIPOI kepada konsumen Youvit.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Activity 2 - Cross-Selling -->
+<section>
+  <span class="brand-badge">03.3 · Activity 2</span>
+  <h2>Cross-Selling "Healthy Kids Bundle"</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Mekanisme checkout</h3>
+      <ul>
+        <li>Add-on pop-up di halaman checkout OS masing-masing</li>
+        <li>Contoh pesan: <em>"Tambah POIPOI Cereal Bar cuma Rp 9.000"</em></li>
+        <li>Customer bisa skip atau add — tidak dipaksa</li>
+        <li>Berlaku di periode aktif bundle (default: November)</li>
+        <li>Tech: feature add-on cart, atau landing page terpisah</li>
+      </ul>
+
+      <h3 style="margin-top: 22px;">Pricing spesial</h3>
+      <table>
+        <tr><th>Add-on</th><th>Harga Normal</th><th>Harga Bundle</th></tr>
+        <tr><td>1 box POIPOI Cereal Bar</td><td>Rp 9.000</td><td><strong>Rp 9.000 (flat, diskon sampai 30%)</strong></td></tr>
+        <tr><td>1 vial Youvit</td><td>Rp 25.000</td><td><strong>Rp 15.000 (diskon 40%)</strong></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3>Hero bundle untuk 11.11</h3>
+      <div style="background: white; border-radius: 16px; padding: 24px; margin-top: 8px; box-shadow: 0 4px 20px rgba(26,26,64,0.08); border-top: 5px solid var(--gold);">
+        <div style="text-align: center;">
+          <h4 style="color: var(--gold); font-size: 0.7em; letter-spacing: 0.1em; margin-bottom: 12px;">BUNDLE DOUBLE DATE</h4>
+          <p style="font-size: 1.1em; font-weight: 700; margin: 8px 0;">2 box POIPOI + 1 Youvit</p>
+          <p style="font-size: 0.8em; opacity: 0.7; margin: 4px 0;">(Coklat + Strawberry random)</p>
+          <p style="margin-top: 18px;"><s style="opacity: 0.6;">Rp 24.000</s> &nbsp; <strong style="font-size: 1.6em; color: var(--cta-purple);">Rp 18.000</strong></p>
+          <p style="font-size: 0.65em; opacity: 0.6; margin-top: 12px;">PROMO 11.11 · Flash 11.111 (event)</p>
+        </div>
+      </div>
+
+      <div class="highlight-box gold" style="margin-top: 16px;">
+        <strong>Objective:</strong> Meningkatkan conversion rate + basket size di kedua official store.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Activity 3 - Affiliate -->
+<section>
+  <span class="brand-badge">03.4 · Activity 3</span>
+  <h2>Affiliate & Content Collaboration</h2>
+
+  <h3>20 Affiliator · 1 Kolab Video · 1 Tagline</h3>
+
+  <div class="card-grid cols-4" style="margin-top: 24px;">
+    <div class="card">
+      <h4>Micro — 14 creator</h4>
+      <p style="font-size: 1.4em; font-weight: 800; color: var(--poipoi-brown); margin: 8px 0;">10K–50K</p>
+      <p style="font-size: 0.65em;">followers · niche parenting/mom life</p>
+    </div>
+    <div class="card youvit">
+      <h4>Mid — 4 creator</h4>
+      <p style="font-size: 1.4em; font-weight: 800; color: var(--youvit-orange); margin: 8px 0;">50K–200K</p>
+      <p style="font-size: 0.65em;">followers · family lifestyle</p>
+    </div>
+    <div class="card collab">
+      <h4>Macro — 2 creator</h4>
+      <p style="font-size: 1.4em; font-weight: 800; color: var(--cta-purple); margin: 8px 0;">200K+</p>
+      <p style="font-size: 0.65em;">followers · broad reach</p>
+    </div>
+    <div class="card gold">
+      <h4>Total reach</h4>
+      <p style="font-size: 1.4em; font-weight: 800; color: var(--gold); margin: 8px 0;">500K–1M</p>
+      <p style="font-size: 0.65em;">impression · Q4 2026</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 24px;">Hookline untuk semua konten</h3>
+
+  <div class="highlight-box purple" style="text-align: center; padding: 30px;">
+    <div style="font-size: 1.5em; font-weight: 800; line-height: 1.2;">
+      "Complete Your Kids' Daily Routine<br>with Youvit × POIPOI"
+    </div>
+  </div>
+
+  <h3 style="margin-top: 20px;">Content deliverables per affiliator</h3>
+  <ul>
+    <li>1× video kolab Youvit × POIPOI (15–60 detik format TikTok/Reels)</li>
+    <li>Product review atau product trial oleh mom creators</li>
+    <li>Unique affiliate link per affiliator + tracking dashboard mingguan</li>
+    <li>Format: <em>"Senyum pagi, tubuh lebih bertenaga"</em> · sarapan skenario · aktivitias anak</li>
+  </ul>
+</section>
+
+<!-- =========================================================
+     SECTION 4 — 11.11 MECHS
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 04</div>
+  <h1>11.11 Mechanics</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    Heavy selling day dengan 6 flash slot & TikTok LIVE marathon
+  </p>
+</section>
+
+<!-- Slide: 6 Flash Slots -->
+<section>
+  <span class="brand-badge">04.1 · 6 Flash Slots</span>
+  <h2>6 Flash Slot di H-day (11 November 2026)</h2>
+
+  <table>
+    <tr>
+      <th>Slot</th>
+      <th>Jam</th>
+      <th>Theme</th>
+      <th>Harga</th>
+      <th>Quota</th>
+      <th>Channel</th>
+    </tr>
+    <tr>
+      <td><strong>F1</strong></td>
+      <td>00.00–00.59</td>
+      <td>Midnight Madness</td>
+      <td>Rp 11.111</td>
+      <td>150 box</td>
+      <td>TikTok Shop</td>
+    </tr>
+    <tr>
+      <td><strong>F2</strong></td>
+      <td>06.00–08.00</td>
+      <td>Breakfast Boost</td>
+      <td>Rp 13.111</td>
+      <td>250 box</td>
+      <td>TikTok + Shopee</td>
+    </tr>
+    <tr>
+      <td><strong>F3</strong></td>
+      <td>12.00–13.00</td>
+      <td>Lunch Break</td>
+      <td>Rp 13.111</td>
+      <td>250 box</td>
+      <td>Semua kanal</td>
+    </tr>
+    <tr class="highlight">
+      <td><strong>F4</strong></td>
+      <td>20.00–22.00</td>
+      <td>⭐ THE PEAK ⭐</td>
+      <td>Rp 11.111</td>
+      <td><strong>1.111 box</strong></td>
+      <td><strong>SEMUA + LIVE</strong></td>
+    </tr>
+    <tr>
+      <td><strong>F5</strong></td>
+      <td>19.00–20.00</td>
+      <td>Dinner Date</td>
+      <td>Rp 14.500</td>
+      <td>200 box</td>
+      <td>TikTok Shop</td>
+    </tr>
+    <tr>
+      <td><strong>F6</strong></td>
+      <td>22.00–23.59</td>
+      <td>Closing Hours</td>
+      <td>Rp 13.500</td>
+      <td>200 box</td>
+      <td>Semua kanal</td>
+    </tr>
+    <tr style="background: var(--navy); color: white;">
+      <td colspan="4" style="border: none;"><strong>TOTAL H-day Quota</strong></td>
+      <td style="border: none;"><strong>2.161 box</strong></td>
+      <td style="border: none;"><strong>Heavy Selling ✓</strong></td>
+    </tr>
+  </table>
+</section>
+
+<!-- Slide: H-Day timeline -->
+<section>
+  <span class="brand-badge">04.2 · H-day Run Sheet</span>
+  <h2>Hour-by-hour action plan · 11 November</h2>
+
+  <div class="timeline">
+    <div class="timeline-day peak">
+      <span class="day-num">00</span>
+      <span class="day-name">Midnight</span>
+    </div>
+    <div class="timeline-day hot">
+      <span class="day-num">06</span>
+      <span class="day-name">Breakfast</span>
+    </div>
+    <div class="timeline-day">
+      <span class="day-num">09</span>
+      <span class="day-name">Warm-up</span>
+    </div>
+    <div class="timeline-day">
+      <span class="day-num">11</span>
+      <span class="day-name">Date Peak</span>
+    </div>
+    <div class="timeline-day hot">
+      <span class="day-num">12</span>
+      <span class="day-name">Lunch Break</span>
+    </div>
+    <div class="timeline-day peak">
+      <span class="day-num">20</span>
+      <span class="day-name">⭐ Main Event</span>
+    </div>
+    <div class="timeline-day">
+      <span class="day-num">23</span>
+      <span class="day-name">Closing</span>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Jam</th><th>Channel</th><th>Activity</th></tr>
+    <tr><td>00.00–00.59</td><td>TikTok</td><td>Flash F1 "Midnight Madness" + LIVE 15min "Kick-off"</td></tr>
+    <tr><td>06.00–08.00</td><td>TikTok + Shopee</td><td>Flash F2 "Breakfast Boost"</td></tr>
+    <tr><td>08.00</td><td>Semua</td><td>Banner listing update: "Today is THE DAY"</td></tr>
+    <tr><td>09.00–11.00</td><td>TikTok</td><td>LIVE #3 pre-launch warming up, bagi kode VIP</td></tr>
+    <tr><td>11.11</td><td>Semua</td><td>Visual gimmick: ticker counter real-time</td></tr>
+    <tr><td>12.00–13.00</td><td>Semua</td><td>Flash F3 "Lunch Break"</td></tr>
+    <tr><td>14.00</td><td>TikTok</td><td>LIVE #4 real-time counter, bagi flash code</td></tr>
+    <tr><td>19.00–20.00</td><td>TikTok</td><td>Flash F5 "Dinner Date"</td></tr>
+    <tr class="highlight">
+      <td>20.00–22.00</td><td>Semua + LIVE</td>
+      <td>⭐ FLASH F4 "The Peak" + LIVE Head-to-Head Marathon ⭐</td>
+    </tr>
+    <tr><td>22.00–23.59</td><td>Semua</td><td>Flash F6 "Closing Hours"</td></tr>
+  </table>
+</section>
+
+<!-- Slide: Product pairing detail -->
+<section>
+  <span class="brand-badge">04.3 · Product Pairing</span>
+  <h2>Hero products untuk kolab ini</h2>
+
+  <div class="product-pair">
+    <div class="product-card poipoi">
+      <div class="product-sku">CR040201 · CR040202</div>
+      <div class="product-name">POIPOI Cereal Bar 15gr</div>
+      <div class="product-desc">2 varian: Cokelat & Strawberry<br>On-the-go snack sehat untuk anak</div>
+      <div class="product-price">Rp 6.500 / box (HET)</div>
+    </div>
+
+    <div class="pair-x">×</div>
+
+    <div class="product-card youvit">
+      <div class="product-sku">Youvit SKU</div>
+      <div class="product-name">Youvit Multivitamin Gummy</div>
+      <div class="product-desc">4 SKU eligible: Multivitamin Gummy, Vit D, Multivitamin, Curcuma<br>Vitamin harian untuk tumbuh kembang anak</div>
+      <div class="product-price">Tier harga berdasarkan SKU</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 32px;">Pairing value rationale</h3>
+
+  <table>
+    <tr>
+      <th>POIPOI Cereal Bar</th>
+      <th></th>
+      <th>Youvit Vitamin</th>
+    </tr>
+    <tr>
+      <td>Energi pagi & snack pagi</td>
+      <td>→</td>
+      <td>Stamina & daya tahan harian</td>
+    </tr>
+    <tr>
+      <td>Convenient on-the-go untuk anak sekolah</td>
+      <td>→</td>
+      <td>Daily routine vitamin anak</td>
+    </tr>
+    <tr>
+      <td>Cokelat & Strawberry — kid-friendly flavor</td>
+      <td>+</td>
+      <td>Gummy format yang anak suka</td>
+    </tr>
+    <tr>
+      <td>POIPOI positioning: camilan sehat</td>
+      <td>×</td>
+      <td>Youvit positioning: suplemen sehat</td>
+    </tr>
+  </table>
+</section>
+
+<!-- Slide: Visual Direction -->
+<section>
+  <span class="brand-badge">04.4 · Visual Direction</span>
+  <h2>Design direction untuk kolab</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Color palette</h3>
+      <table>
+        <tr><td style="background: var(--poipoi-cream); height: 36px; width: 48px;"></td><td><strong>Warm Cream</strong><br>#FFF8EC (background)</td></tr>
+        <tr><td style="background: var(--poipoi-brown); height: 36px;"></td><td><strong>POIPOI Brown</strong><br>#8B4A2B</td></tr>
+        <tr><td style="background: var(--poipoi-pink); height: 36px;"></td><td><strong>Strawberry Pink</strong><br>#F5A0B5</td></tr>
+        <tr><td style="background: var(--youvit-orange); height: 36px;"></td><td><strong>Youvit Orange</strong><br>#FF9F4A</td></tr>
+        <tr><td style="background: var(--youvit-blue); height: 36px;"></td><td><strong>Pastel Blue</strong><br>#A8D8EA</td></tr>
+        <tr><td style="background: var(--cta-purple); height: 36px;"></td><td><strong>Call-to-action Purple</strong><br>#7B61FF</td></tr>
+        <tr><td style="background: var(--navy); height: 36px;"></td><td><strong>Dark Navy</strong><br>#1A1A40</td></tr>
+        <tr><td style="background: var(--gold); height: 36px;"></td><td><strong>Gold Accent</strong><br>#E8B340</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3>Typography & Tone</h3>
+      <ul>
+        <li><strong>Headline:</strong> Nunito Bold / Poppins Bold — rounded, friendly</li>
+        <li><strong>Body:</strong> Poppins Regular</li>
+        <li><strong>CTA Button:</strong> Poppins Bold UPPERCASE</li>
+      </ul>
+
+      <h3 style="margin-top: 18px;">Visual tone</h3>
+      <ul>
+        <li>Warm, friendly, energetic, youthful</li>
+        <li>Bright natural light photography</li>
+        <li>Hand-model moments (sarapan pagi, kid playing)</li>
+        <li>Soft rounded iconography dengan sparkle & hearts</li>
+        <li>Slight grain untuk kehangatan</li>
+      </ul>
+
+      <h3 style="margin-top: 18px;">Hashtag</h3>
+      <p style="font-size: 0.85em;">
+        <span class="pill brown">#POIPOIxYOUVIT</span>
+        <span class="pill orange">#DoubleDate1111</span>
+        <span class="pill purple">#SarapanSekhat</span>
+        <span class="pill gold">#BundledWithYouvit</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Headline Banner Sample -->
+<section>
+  <span class="brand-badge">04.5 · Sample Headlines</span>
+  <h2>Sample headline untuk banner listing</h2>
+
+  <div class="card-grid">
+    <div class="card gold">
+      <h4>Variation 1 · Simple & Clean</h4>
+      <p style="font-size: 0.7em; line-height: 1.5;">
+        Sarapan enak, tubuh sehat.<br>
+        <strong>Beli 2 POIPOI Cereal Bar<br>GRATIS 1 Youvit Vitamin</strong><br>
+        Bundle Rp 18.000<br>
+        Hanya 11.11 — Stok 1.111 box
+      </p>
+    </div>
+
+    <div class="card collab">
+      <h4>Variation 2 · Bold & Urgent</h4>
+      <p style="font-size: 0.7em; line-height: 1.5;">
+        ⚡ DOUBLE DATE 11.11 ⚡<br>
+        <strong>POIPOI + Youvit = DOUBLE VIBES</strong><br>
+        Bundle eksklusif cuma di 11.11!<br>
+        🔥 STOK TERBATAS 🔥<br>
+        1.111 box doang.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Variation 3 · Lifestyle</h4>
+      <p style="font-size: 0.7em; line-height: 1.5;">
+        Senyum pagi, tubuh lebih bertenaga.<br>
+        POIPOI Cereal Bar enak buat sarapan.<br>
+        Youvit harian buat jaga daya tahan.<br>
+        <strong>Dua-duanya, satu bundle harga hemat.</strong><br>
+        Bundle 11.11 — Rp 18.000
+      </p>
+    </div>
+
+    <div class="card youvit">
+      <h4>Hookline (SEMUA konten)</h4>
+      <p style="font-size: 1.1em; font-weight: 800; line-height: 1.3; color: var(--youvit-orange);">
+        "Complete Your Kids' Daily Routine with Youvit × POIPOI"
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 5 — TIMELINE
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 05</div>
+  <h1>Timeline</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    14 hari pre-launch + 1 hari H + 2 hari closing = total 17 hari
+  </p>
+</section>
+
+<!-- Slide: Full Timeline -->
+<section>
+  <span class="brand-badge">05 · Full Timeline</span>
+  <h2>End-to-end timeline · 28 Okt – 13 Nov 2026</h2>
+
+  <table>
+    <tr>
+      <th>Phase</th>
+      <th>Tanggal</th>
+      <th>Fokus</th>
+    </tr>
+    <tr>
+      <td>Pre-Launch</td>
+      <td>28 Okt – 1 Nov</td>
+      <td>Brief, sign-off, listing draft, KOL onboarding</td>
+    </tr>
+    <tr>
+      <td>Production</td>
+      <td>3 – 4 Nov</td>
+      <td>Foto bundle, video TikTok, LIVE rehearsal</td>
+    </tr>
+    <tr class="highlight">
+      <td>Warm-up Launch</td>
+      <td>4 Nov (H-7)</td>
+      <td>Bundle publik + early-bird voucher Rp 1.500 + sample mulai</td>
+    </tr>
+    <tr>
+      <td>Warming</td>
+      <td>5 – 9 Nov (H-6 s/d H-2)</td>
+      <td>5 konten affiliate posting · 2 LIVE pre-launch · daily Story</td>
+    </tr>
+    <tr>
+      <td>Final teaser</td>
+      <td>10 Nov (H-1)</td>
+      <td>Final reminder · LIVE countdown 1 jam · pengumuman slot F1–F6</td>
+    </tr>
+    <tr class="highlight" style="background: linear-gradient(90deg, rgba(255,159,74,0.15) 0%, transparent 100%);">
+      <td><strong>H-DAY</strong></td>
+      <td><strong>11 November 2026</strong></td>
+      <td><strong>6 FLASH SLOT · LIVE marathon · 1.111 box target di F4</strong></td>
+    </tr>
+    <tr>
+      <td>Closing</td>
+      <td>12 – 13 Nov (H+1 s/d H+2)</td>
+      <td>Winner announcement, recap LIVE, thank-you post</td>
+    </tr>
+    <tr>
+      <td>Evaluation</td>
+      <td>14 – 20 Nov</td>
+      <td>Recap data, ROI hitung, plan sustain Q1 2027</td>
+    </tr>
+  </table>
+</section>
+
+<!-- =========================================================
+     SECTION 6 — BUDGET & ROI
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 06</div>
+  <h1>Budget & ROI</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    Total investment, co-funding scheme, & projected outcome
+  </p>
+</section>
+
+<!-- Slide: Total Budget -->
+<section>
+  <span class="brand-badge">06.1 · Total Budget</span>
+  <h2>Investment per activity & channel</h2>
+
+  <table>
+    <tr>
+      <th>Kategori</th>
+      <th>Detail</th>
+      <th style="text-align: right;">Nominal</th>
+    </tr>
+    <tr>
+      <td>Sample cost</td>
+      <td>1.000–3.000 pcs POIPOI sample</td>
+      <td style="text-align: right;">Rp 5.000.000 – 8.000.000</td>
+    </tr>
+    <tr>
+      <td>Add-on subsidy</td>
+      <td>Diskon bundle 50:50 POIPOI × Youvit</td>
+      <td style="text-align: right;">Rp 2.500.000 – 5.000.000</td>
+    </tr>
+    <tr>
+      <td>Affiliator fees</td>
+      <td>20 creator · rata-rata Rp 1jt fee + commission</td>
+      <td style="text-align: right;">Rp 12.000.000 – 18.000.000</td>
+    </tr>
+    <tr>
+      <td>Content production</td>
+      <td>Foto + video + design kolab (35 file)</td>
+      <td style="text-align: right;">Rp 3.000.000</td>
+    </tr>
+    <tr>
+      <td>Digital Ads</td>
+      <td>TikTok Spark + Tokopedia + Shopee Ads</td>
+      <td style="text-align: right;">Rp 2.000.000</td>
+    </tr>
+    <tr>
+      <td>LIVE gimmick</td>
+      <td>Doorprize, gift, host fee</td>
+      <td style="text-align: right;">Rp 2.000.000</td>
+    </tr>
+    <tr>
+      <td>Cadangan</td>
+      <td>Buffer 15% untuk overage</td>
+      <td style="text-align: right;">Rp 2.000.000</td>
+    </tr>
+    <tr style="background: var(--navy); color: white;">
+      <td colspan="2" style="border: none;"><strong>TOTAL INVESTMENT</strong></td>
+      <td style="border: none; text-align: right;"><strong>Rp 26.500.000 – 38.000.000</strong></td>
+    </tr>
+  </table>
+</section>
+
+<!-- Slide: Co-funding -->
+<section>
+  <span class="brand-badge">06.2 · Co-funding Scheme</span>
+  <h2>50:50 cost-sharing POIPOI × Youvit</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h4>POIPOI Tanggung Jawab</h4>
+      <ul>
+        <li>100% sample cost of goods</li>
+        <li>50% affiliator tier A (micro)</li>
+        <li>50% content production cost</li>
+        <li>Sampling fulfillment ke gudang Youvit</li>
+        <li>Listing bundle di official store POIPOI</li>
+      </ul>
+    </div>
+
+    <div class="card youvit">
+      <h4>Youvit Tanggung Jawab</h4>
+      <ul>
+        <li>50% bundle add-on subsidy</li>
+        <li>50% affiliator tier B & C (mid/macro)</li>
+        <li>50% ads budget</li>
+        <li>Add-on cart setup di checkout OS</li>
+        <li>Listing bundle di official store Youvit</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box gold" style="margin-top: 24px;">
+    <strong>Perkiraan share:</strong><br>
+    POIPOI: ~Rp 12.000.000 – Rp 17.000.000<br>
+    Youvit: ~Rp 14.500.000 – Rp 21.000.000<br>
+    <em>(Final negotiable setelah sign-off brief ini)</em>
+  </div>
+</section>
+
+<!-- Slide: ROI Projection -->
+<section>
+  <span class="brand-badge">06.3 · Projected ROI</span>
+  <h2>Tiga skenario outcome</h2>
+
+  <div class="card-grid cols-3">
+    <div class="card">
+      <h4>Low Scenario</h4>
+      <p style="font-size: 0.65em;">50% target tercapai</p>
+      <p style="font-size: 1.5em; font-weight: 800; color: var(--poipoi-brown); margin: 8px 0;">Rp 14,4jt</p>
+      <p style="font-size: 0.7em;">Revenue</p>
+      <p style="font-size: 0.95em; font-weight: 700; color: #C0392B; margin-top: 8px;">ROI: -45%</p>
+      <p style="font-size: 0.65em; opacity: 0.6;">Bundled for database baseline</p>
+    </div>
+
+    <div class="card gold">
+      <h4>Target Scenario</h4>
+      <p style="font-size: 0.65em;">Full target tercapai</p>
+      <p style="font-size: 1.5em; font-weight: 800; color: var(--gold); margin: 8px 0;">Rp 28,8jt</p>
+      <p style="font-size: 0.7em;">Revenue</p>
+      <p style="font-size: 0.95em; font-weight: 700; color: var(--poipoi-brown); margin-top: 8px;">ROI: ~-12%</p>
+      <p style="font-size: 0.65em; opacity: 0.6;">Break-even first purchase</p>
+    </div>
+
+    <div class="card collab">
+      <h4>High Scenario</h4>
+      <p style="font-size: 0.65em;">130% target tercapai</p>
+      <p style="font-size: 1.5em; font-weight: 800; color: var(--cta-purple); margin: 8px 0;">Rp 37,4jt</p>
+      <p style="font-size: 0.7em;">Revenue</p>
+      <p style="font-size: 0.95em; font-weight: 700; color: #27AE60; margin-top: 8px;">ROI: +18%</p>
+      <p style="font-size: 0.65em; opacity: 0.6;">+500 new customer database</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 24px;">
+    <strong>Catatan kunci:</strong> First-purchase margin tipis/rugi karena diskon bundle. Real ROI diukur dari <strong>lifetime value (LTV) customer baru dalam 6–12 bulan</strong>. Repeat purchase rate POIPOI di customer baru = 15–25%. Repeat purchase rate Youvit = 30–45% (vitamin adalah repeat-buyer tinggi).
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 7 — RISK & MITIGATION
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 07</div>
+  <h1>Risk & Mitigation</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    Apa yang bisa salah dan bagaimana kita mitigasi
+  </p>
+</section>
+
+<!-- Slide: Risk register -->
+<section>
+  <span class="brand-badge">07 · Risk Register</span>
+  <h2>Top 6 risiko + mitigation plan</h2>
+
+  <table>
+    <tr>
+      <th>Risk</th>
+      <th>Prob.</th>
+      <th>Impact</th>
+      <th>Mitigation</th>
+    </tr>
+    <tr>
+      <td>Stok sample POIPOI tidak cukup</td>
+      <td>Low</td>
+      <td>High</td>
+      <td>Forecast 3× expected need, lock PO sebelum 1 Nov</td>
+    </tr>
+    <tr>
+      <td>Customer bingung (produk lain di keranjang)</td>
+      <td>Medium</td>
+      <td>Low</td>
+      <td>Banner add-on jelas: "Rekomendasi untuk Si Kecil dari partner kami"</td>
+    </tr>
+    <tr style="background: rgba(232, 179, 64, 0.1);">
+      <td><strong>Margin first-purchase negatif</strong></td>
+      <td><strong>High</strong></td>
+      <td>Medium</td>
+      <td><strong>Co-funding 60:40 jika perlu; LTV 6 bulan sebagai justifikasi</strong></td>
+    </tr>
+    <tr>
+      <td>KOL tidak perform (low engagement)</td>
+      <td>Medium</td>
+      <td>Medium</td>
+      <td>Backup list 10 KOL standby, mid-course rotation jika perlu</td>
+    </tr>
+    <tr style="background: rgba(232, 179, 64, 0.1);">
+      <td><strong>Flash F4 sold > 10 menit server crash</strong></td>
+      <td><strong>Medium</strong></td>
+      <td><strong>High</strong></td>
+      <td><strong>Split jadi 2× wave @ 555 box @ 1 jam; load test H-3</strong></td>
+    </tr>
+    <tr>
+      <td>Listing di-takedown platform</td>
+      <td>Low</td>
+      <td>High</td>
+      <td>Patuhi semua aturan listing, no over-claim, legal review</td>
+    </tr>
+  </table>
+</section>
+
+<!-- =========================================================
+     SECTION 8 — OPEN QUESTIONS & NEXT STEPS
+=========================================================== -->
+<section class="section-divider">
+  <div class="section-number">Section 08</div>
+  <h1>Next Steps</h1>
+  <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 0 auto;">
+    Open questions & sign-off requirements
+  </p>
+</section>
+
+<!-- Slide: Open Questions -->
+<section>
+  <span class="brand-badge">08.1 · Open Questions</span>
+  <h2>Yang perlu konfirmasi sebelum sign-off</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Product & Sample</h4>
+      <ul>
+        <li>Format sample — sachet / mini box 15gr / 25gr?</li>
+        <li>Volume final sample commitment</li>
+        <li>Sample cost ownership detail</li>
+      </ul>
+    </div>
+
+    <div class="card youvit">
+      <h4>Logistics & Operations</h4>
+      <ul>
+        <li>PIC Youvit official store (Tokopedia, Shopee, TikTok Shop)</li>
+        <li>PIC 3PL untuk co-packing sample</li>
+        <li>Bundle add-on tech implementation feasibility</li>
+      </ul>
+    </div>
+
+    <div class="card collab">
+      <h4>Commercial</h4>
+      <ul>
+        <li>Co-funding scheme final 50:50 / 60:40</li>
+        <li>Periode pasti: full Nov atau tie-in 11.11 only</li>
+        <li>Apakah ada momen Hari Anak Nasional 20 Nov untuk di-exploit?</li>
+      </ul>
+    </div>
+
+    <div class="card gold">
+      <h4>Compliance & Brand</h4>
+      <ul>
+        <li>Cross-brand endorsement legal review</li>
+        <li>Tagline final approval kedua belah pihak</li>
+        <li>Style guide kolab — siapakah yang punya final say?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide: Sign-off checklist -->
+<section>
+  <span class="brand-badge">08.2 · Sign-off Checklist</span>
+  <h2>Sebelum eksekusi mulai 28 Oktober</h2>
+
+  <div class="highlight-box gold" style="padding: 30px;">
+    <strong style="font-size: 1.05em;">Minimum sign-off yang dibutuhkan</strong>
+    <ul style="margin-top: 12px; line-height: 1.8;">
+      <li>☐ Brief ini di-review oleh POIPOI Marketing Lead dan Youvit CBE Lead</li>
+      <li>☐ Co-funding scheme disetujui finance kedua belah pihak</li>
+      <li>☐ Sample volume & cost commitment di-lock via PO internal</li>
+      <li>☐ Tagline final approval (variation 1, 2, atau 3 dipilih)</li>
+      <li>☐ Visual direction approval dari brand guardian kedua belah pihak</li>
+      <li>☐ KOL roster (14 micro + 4 mid + 2 macro) shortlisted</li>
+      <li>☐ TikTok Shop + Tokopedia + Shopee admin PIC ter-koordinasi</li>
+      <li>☐ Legal review cross-brand endorsement selesai</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top: 24px;">Critical path</h3>
+  <ol>
+    <li><strong>28 Okt:</strong> Sign-off brief + kick-off meeting</li>
+    <li><strong>30 Okt:</strong> PO sample lock + KOL onboarding</li>
+    <li><strong>1 Nov:</strong> Semua listing draft complete di 3 kanal</li>
+    <li><strong>4 Nov:</strong> Warm-up launch — bundle live + sample mulai</li>
+    <li><strong>11 Nov:</strong> H-DAY heavy selling — flash F4 headline event jam 20.00</li>
+  </ol>
+</section>
+
+<!-- =========================================================
+     SECTION 9 — CLOSING
+=========================================================== -->
+<section class="slide-closing">
+  <span class="brand-badge" style="background: var(--gold); color: var(--navy);">Thanks · Sampai Jumpa di 11.11</span>
+
+  <h1 style="margin-top: 30px;">Let's make this<br>Double Date iconic</h1>
+
+  <p style="color: rgba(255,255,255,0.8); font-size: 0.95em; max-width: 700px; margin: 0 auto;">
+    11 November 2026<br>
+    <strong>1.111 box dalam 2 jam. 1 marathon LIVE. 1 unforgettable launch.</strong>
+  </p>
+
+  <a href="mailto:[your-email]?subject=POIPOI×Youvit%2011.11%20Brief%20-%20Review%20Request" class="cta-big">
+    Review & Approve Brief
+  </a>
+
+  <div class="contact">
+    Prepared by Marketing Lead POIPOI · Oktober 2026<br>
+    POIPOI Marketing × Youvit CBE · Joint Launch Initiative
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    pdfSeparateFragments: false,
+    dependencies: []
+  });
+</script>
+
+</body>
+</html>
