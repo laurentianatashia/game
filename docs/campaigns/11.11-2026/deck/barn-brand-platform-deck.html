@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BARN — Brand Platform &amp; Launch Plan</title>
+<style>
+  :root{
+    --cream:#F5EBDD;
+    --cream-deep:#EADCC7;
+    --brown:#6B4423;
+    --brown-mid:#C89B6A;
+    --brown-soft:#EFE0CD;
+    --gold:#C9A227;
+    --ink:#2E241C;
+    --ink-soft:#5A4A3C;
+    --line:#D9C6AC;
+    --bg:#F7F0E6;
+    --card:#FFFFFF;
+    --shadow:0 8px 24px rgba(107,68,35,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);
+            font-family:'Helvetica Neue','Segoe UI',Georgia,serif;
+            color:var(--ink);
+            padding:32px;
+            line-height:1.55;}
+  .slide{
+    width:1500px;
+    margin:0 auto 32px;
+    background:var(--bg);
+    border-radius:24px;
+    padding:36px 44px 34px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+  }
+  .slide:last-child{page-break-after:auto;}
+  .slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:5px solid var(--line);
+    border-radius:24px;
+    pointer-events:none;
+  }
+  .meta{display:flex; justify-content:space-between; margin-bottom:16px; color:var(--brown); font-weight:600; font-size:17px;}
+  .chip{border:2px solid var(--line); border-radius:999px; padding:7px 20px; background:#fff; font-size:16px; color:var(--brown);}
+  .title{text-align:center; font-size:52px; font-weight:700; color:var(--ink); letter-spacing:0.3px; margin:4px 0 6px;}
+  .subtitle{text-align:center; font-size:20px; color:var(--ink-soft); margin-bottom:22px; font-weight:500;}
+  .panel{background:var(--card); border-radius:18px; padding:24px 26px; border:2px solid var(--cream-deep); box-shadow:var(--shadow); margin-bottom:16px;}
+  .panel h3{font-size:23px; color:var(--brown); margin-bottom:12px; border-bottom:2px solid var(--cream-deep); padding-bottom:8px;}
+  .panel p, .panel li{font-size:16.5px; color:var(--ink-soft);}
+  .panel ul{margin-left:22px;}
+  .panel ul li{margin-bottom:7px;}
+  .panel ul li b{color:var(--ink);}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .box{border-radius:16px; padding:18px 20px; color:#fff; font-weight:600;}
+  .box.brown{background:var(--brown);}
+  .box.mid{background:var(--brown-mid); color:#3E2716;}
+  .box.gold{background:var(--gold); color:#3E2F05;}
+  .box.cream{background:var(--cream);}
+  .box.soft{background:var(--brown-soft); color:var(--ink);}
+  .box .lbl{font-size:13px; font-weight:500; letter-spacing:1px; text-transform:uppercase; opacity:.9;}
+  .box .big{font-size:34px; line-height:1.15; margin-top:4px;}
+  .box .sm{font-size:14px; font-weight:500; opacity:.92; margin-top:6px;}
+  table{width:100%; border-collapse:collapse; font-size:15px;}
+  th{background:var(--brown); color:#fff; padding:11px 10px; text-align:left; font-weight:700;}
+  td{padding:10px 10px; border-bottom:1px solid var(--cream-deep); color:var(--ink); vertical-align:top;}
+  tr:nth-child(even) td{background:#FDF9F3;}
+  tr.hl td{background:var(--cream);}
+  .pill{display:inline-block; padding:3px 11px; border-radius:999px; font-size:12.5px; font-weight:700;}
+  .pill.ok{background:#D9EEDD; color:#1E6B3F;}
+  .pill.no{background:#F6D9D4; color:#9B2C1E;}
+  .pill.warn{background:#FBEBC4; color:#7A5800;}
+  .stat{font-size:44px; font-weight:700; color:var(--brown); line-height:1.1;}
+  .stat-label{font-size:15px; color:var(--ink-soft); font-weight:600;}
+  .footer{margin-top:16px; display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft);}
+  .wordmark{font-size:120px; font-weight:700; letter-spacing:14px; color:var(--brown); line-height:1;}
+  .swatch{height:74px; border-radius:12px; border:2px solid var(--line);}
+  .sw-lbl{font-size:13px; color:var(--ink-soft); margin-top:6px; font-weight:600;}
+  .phase{display:grid; grid-template-columns:150px 1fr 210px; gap:12px; align-items:center; margin-bottom:9px;}
+  .phase-name{background:var(--brown); color:#fff; border-radius:11px; padding:11px 8px; font-weight:700; font-size:16px; text-align:center;}
+  .phase-desc{background:#fff; border:2px solid var(--line); border-radius:11px; padding:11px 15px; font-size:15px; color:var(--ink-soft);}
+  .phase-pic{font-size:13.5px; color:var(--ink-soft); font-weight:600; text-align:right;}
+  .note{background:var(--cream); border-left:5px solid var(--gold); border-radius:0 12px 12px 0; padding:14px 18px; font-size:16px; color:var(--ink); margin-top:14px;}
+  .barnmark{
+    width:210px; height:150px; margin:0 auto;
+    border-bottom:7px solid var(--brown);
+    position:relative;
+  }
+  .barnmark .roof{position:absolute; left:0; right:0; top:14px; height:70px; background:var(--brown); clip-path:polygon(50% 0, 100% 62%, 100% 100%, 0 100%, 0 62%);}
+  .barnmark .body{position:absolute; left:26px; right:26px; top:70px; bottom:0; background:var(--brown-mid); border-radius:0 0 4px 4px;}
+  .barnmark .door{position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:44px; height:58px; background:var(--brown); border-radius:22px 22px 0 0;}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide">
+  <div class="meta">
+    <span class="chip">Brand &amp; Marketing — POIPOI</span>
+    <span class="chip">Internal — For Pak Roy Approval</span>
+  </div>
+  <div style="text-align:center; padding-top:30px;">
+    <div style="font-size:20px; color:var(--brown-mid); font-weight:700; letter-spacing:3px; margin-bottom:14px;">NEW BRAND LAUNCH — Q1 2027</div>
+    <div class="wordmark" style="margin-bottom:10px;">BARN</div>
+    <div style="font-size:30px; color:var(--ink); font-weight:600; margin-bottom:6px;">Camilan Sehat yang Beneran.</div>
+    <div style="font-size:19px; color:var(--ink-soft); margin-bottom:30px;">Brand platform, positioning, dan launch plan</div>
+    <div class="barnmark"></div>
+    <div style="margin:24px auto 0; max-width:920px;">
+      <div class="grid-3">
+        <div class="box soft"><div class="lbl">Bentuk</div><div class="big" style="font-size:28px;">Greenfield</div><div class="sm">Brand baru, produk baru</div></div>
+        <div class="box soft"><div class="lbl">Segmentasi</div><div class="big" style="font-size:28px;">General Mass</div><div class="sm">Pangan umum BPOM</div></div>
+        <div class="box soft"><div class="lbl">Launch</div><div class="big" style="font-size:28px;">Maret 2027</div><div class="sm">Pasca-Ramadan</div></div>
+      </div>
+    </div>
+    <div class="footer"><span>Brand &amp; Marketing — POIPOI</span><span>20 Oktober 2026</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 2: TRIGGER -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 2 / 8</span><span class="chip">Context</span></div>
+  <div class="title">Kenapa Harus Ada Brand Baru</div>
+  <div class="subtitle">Ini bukan hasil riset pasar — ini dipaksa oleh BPOM</div>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Fakta Regulasi</h3>
+      <ul>
+        <li>Nama <b>"bumil"</b> terregistrasi di BPOM sebagai <b>pangan peruntukan</b> (PerBPOM 24/2019/2020).</li>
+        <li>Nama itu <b>terkunci</b> pada registrasi tersebut — tidak bisa dipakai ulang.</li>
+        <li>Pangan peruntukan untuk ibu hamil / menyusui / bayi <b>dilarang</b> mencantumkan klaim nutrisi atau kesehatan di label <b>dan</b> iklan (PerBPOM 1/2022).</li>
+        <li>Produk <b>BUMIL di-stop</b>. POIPOI <b>tidak tersentuh</b> dan tetap jalan.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Apa Bedanya dari Rebrand?</h3>
+      <table>
+        <thead><tr><th></th><th>Rebrand</th><th>Yang Kita Lakukan</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bentuk</b></td><td>Ganti nama lama</td><td><b>Launch baru</b></td></tr>
+          <tr><td><b>POIPOI</b></td><td>Mati</td><td><b>Tetap jalan</b></td></tr>
+          <tr><td><b>Risiko</b></td><td>Kehilangan ekuitas</td><td><b>Nol</b></td></tr>
+          <tr><td><b>Rak</b></td><td>Rak lama</td><td><b>Rak baru</b></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:14px;">Karena POIPOI tetap jalan, ini proyek <b>greenfield</b>: tidak ada beban migrasi, tidak ada cannibalisasi. Justru memberi kita keleluasaan positioning.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: THE OPPORTUNITY -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 3 / 8</span><span class="chip">Opportunity</span></div>
+  <div class="title>Rak yang Belum Ada Pemiliknya</div>
+  <div class="subtitle">Top Brand Index — kategori Snack Bar Indonesia</div>
+  <div class="panel">
+    <h3>Snack Bar Indonesia: Hanya 2 Pemain</h3>
+    <table>
+      <thead><tr><th>Brand</th><th>Share</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>SOYJOY</b></td><td>50,79%</td><td>Mass, varian luas, sudah legacy</td></tr>
+        <tr><td><b>FITBAR</b></td><td>49,13%</td><td>Kalbe Farma. Justru launching Multigrain Cereal Bar — pasar bergerak</td></tr>
+        <tr class="hl"><td><b>BARN</b></td><td>0%</td><td><b>Entry baru, general mass</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-3">
+    <div class="box brown"><div class="lbl">Market 2026</div><div class="big">USD 34,95jt</div><div class="sm">Snack bar Indonesia</div></div>
+    <div class="box mid"><div class="lbl">Proyeksi 2031</div><div class="big">USD 47,06jt</div><div class="sm">CAGR 6,11% per tahun</div></div>
+    <div class="box gold"><div class="lbl">Konsentrasi</div><div class="big">Medium</div><div class="sm">Cereal bar = 51,45% dari snack bar</div></div>
+  </div>
+  <div class="panel" style="margin-top:16px;">
+    <h3>Driver Pertumbuhan</h3>
+    <p>Fitur trends dan social media awareness mendorong orang mengadopsi kebiasaan makan lebih sehat. Ini yang menaikkan permintaan energy bar &amp; functional snack — persis kategori yang mau kita masuki.</p>
+  </div>
+</div>
+
+<!-- SLIDE 4: STRATEGY -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 4 / 8</span><span class="chip">Strategy</span></div>
+  <div class="title>Keputusan Strategis</div>
+  <div class="panel" style="background:var(--cream);">
+    <h3>Klasifikasi BPOM: YYANG Membuka semua Pintu</h3>
+    <table>
+      <thead><tr><th>Klasifikasi</th><th>Klaim Gizi &amp; Kesehatan</th><th>Implikasi</th></tr></thead>
+      <tbody>
+        <tr><td>Pangan Peruntukan<br><span style="font-size:13px; color:#8A7A6A;">ibu hamil, menyusui, bayi</span></td><td><span class="pill no">DILARANG</span></td><td>Komunikasi terbatas, positioning terkunci</td></tr>
+        <tr><td>Pangan Peruntukan<br><span style="font-size:13px; color:#8A7A6A;">olahragawan</span></td><td><span class="pill warn">TERBATAS</span></td><td>Label wajib "Pangan Tambahan untuk Olahragawan. Berbasis Karbohidrat"</td></tr>
+        <tr class="hl"><td><b>Pangan Umum</b></td><td><span class="pill ok">BOLEH</span></td><td><b>Full fleksibilitas marketing &amp; klaim</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note">Klaim yang jadi <b>senjata utama</b> dan legal: <i>no added sugar, high fiber, whole grain, 8g protein</i> — klaim yang justru <b>ilegal</b> di kelas peruntukan. Brand baru ini membuka klaim yang tadinya tertutup.</div>
+  </div>
+  <div class="grid-3">
+    <div class="box soft"><div class="lbl">Segmentasi</div><div class="big" style="font-size:26px;">General Mass</div><div class="sm">1 pesan inti, 4 pintu masuk (ibu, keluarga, kantor, active)</div></div>
+    <div class="box soft"><div class="lbl">Positioning</div><div class="big" style="font-size:26px;">Camilan Sehat<br>yang Beneran</div><div class="sm">No Shortcut — isi jelas, proses jelas</div></div>
+    <div class="box soft"><div class="lbl">Brand Idea</div><div class="big" style="font-size:26px;">No Shortcut</div><div class="sm">Melawan klaim health-check yang overclaim di rak</div></div>
+  </div>
+</div>
+
+<!-- SLIDE 5: NAME -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 5 / 8</span><span class="chip">Brand Platform</span></div>
+  <div class="title">Nama &amp; Maknanya</div>
+  <div class="grid-2">
+    <div class="panel" style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+      <div class="wordmark" style="font-size:96px; margin-bottom:6px;">BARN</div>
+      <div class="barnmark" style="width:180px; height:120px;"></div>
+      <div style="font-size:17px; color:var(--ink-soft); margin-top:16px; font-style:italic;">"Lumbung gandum — tempat biji-bijian disimpan.<br>Simbol kelengkapan: kamu masih punya bekal."</div>
+    </div>
+    <div class="panel">
+      <h3>Kenapa BARN</h3>
+      <table>
+        <thead><tr><th>Kriteria</th><th>Penilaian</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gampang diingat</b></td><td>4 huruf, 1 silabel — paling nempel diWAS &amp; di kategori ini</td></tr>
+          <tr><td><b>Bermakna</b></td><td>Lumbung = sumber, kelengkapan, heritage. Cocok dengan palet krem-coklat</td></tr>
+          <tr><td><b>Elegan</b></td><td>Netral, tidak keakan lucu, tidak keakan keras</td></tr>
+          <tr><td><b>Bukan Indonesia</b></td><td>Tidak ada kata Indonesia yang tersirat</td></tr>
+          <tr><td><b>Anti-fase hidup</b></td><td>Tidak terkunci hamil/anak/sekolah — tahan 10 tahun</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Catatan: nama ini <b>bukan</b> pure English — maknanya nyambung dengan 자주 dipakai anak &amp; ibu di Indonesia, jadi mudah masuk ke percakapan harian.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Tiga Syarat Eksekusi Wajib</h3>
+    <div class="grid-3">
+      <div class="box soft"><div class="lbl">Syarat 1</div><div style="font-size:18px; font-weight:700; margin:5px 0;">Mark Komposit</div><div class="sm">File "BARN" + logo siluet barn/silo. Wordmark polos berisiko ditolak di Class 30.</div></div>
+      <div class="box soft"><div class="lbl">Syarat 2</div><div style="font-size:18px; font-weight:700; margin:5px 0;">Selalu + Descriptor</div><div class="sm">"BARN Granola Bar" di rak, kemasan, dan percakapan. Menutup risiko dibaca jadi "BAN".</div></div>
+      <div class="box soft"><div class="lbl">Syarat 3</div><div style="font-size:18px; font-weight:700; margin:5px 0;">2 Nama Cadangan</div><div class="sm">SILO &amp; MILL — lolos screening F&amp;B Indonesia, tidak menggeser positioning.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: PRODUCT & VISUAL -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 6 / 8</span><span class="chip">Product &amp; Visual</span></div>
+  <div class="title">Arsitektur Produk &amp; Arah Visual</div>
+  <div class="panel">
+    <h3>Dua SKU, Satu Produk</h3>
+    <table>
+      <thead><tr><th>SKU</th><th>Format</th><th>Isi</th><th>Harga</th><th>Occasion</th></tr></thead>
+      <tbody>
+        <tr><td><b>Hero</b></td><td>Pouch 1 pc</td><td>1 bar = 1 serving</td><td>Rp 12.000&ndash;15.000</td><td>Tas kerja / tas sekolah / tas olahraga</td></tr>
+        <tr class="hl"><td><b>Family</b></td><td>Box 24 pcs</td><td>Produk sama, pack berbeda</td><td>Rp 249.000</td><td>Stok rumah, camilan keluarga, warung</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Family pack adalah <b>produk yang sama</b> &rarr; extending ke anak &amp; keluarga <b>tidak butuh registrasi BPOM baru</b>. Cuma soal kemasan.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Spesifikasi (draft)</h3>
+      <ul>
+        <li>Base: oat whole + chia seed</li>
+        <li>No added sugar (xylitol / stevia)</li>
+        <li>Target klaim: 8g protein, tinggi serat, whole grain</li>
+        <li>Varian: plain oat + honey &middot; cocoa + almond &middot; yogurt + berry</li>
+        <li>Format pouch satuan, bukan box</li>
+      </ul>
+      <div style="margin-top:10px; font-size:15px; color:var(--brown); font-weight:700;">Batas Klaim (PerBPOM 1/2022)</div>
+      <div style="font-size:14.5px; color:var(--ink-soft); margin-top:5px;">Lemak total &le; 18g &middot; lemak jenuh &le; 6g &middot; kolesterol &le; 60mg &middot; natrium &le; 300mg per sajian. Dilarang klaim pencegahan/penyembuhan penyakit. Fase 1 pakai klaim ringan saja.</div>
+    </div>
+    <div class="panel">
+      <h3>Arah Visual: Warm Breakfast</h3>
+      <div class="grid-4" style="grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;">
+        <div><div class="swatch" style="background:#F5EBDD;"></div><div class="sw-lbl">Krem<br>#F5EBDD</div></div>
+        <div><div class="swatch" style="background:#C89B6A;"></div><div class="sw-lbl">Coklat Muda<br>#C89B6A</div></div>
+        <div><div class="swatch" style="background:#6B4423;"></div><div class="sw-lbl">Coklat<br>#6B4423</div></div>
+        <div><div class="swatch" style="background:#C9A227;"></div><div class="sw-lbl">Aksen Emas<br>#C9A227</div></div>
+      </div>
+      <ul>
+        <li><b>Elemen kunci:</b> siluet barn/silo sebagai logo mark, tekstur oats &amp; retak bar sebagai pola</li>
+        <li><b>Tipografi:</b> serif-friendly, humanis, besar &amp; tebal untuk keterbacaan di rak</li>
+        <li><b>Fotografi:</b> cahaya pagi hangat, bahan terlihat jelas (biji utuh, buah kering, oat whole)</li>
+        <li><b>Nada:</b> premium tapi hangat — bukan klinis, bukan mainan anak</li>
+      </ul>
+      <div class="note" style="margin-top:12px;">Krem + coklat = warna persis <b>lumbung gandum dipanggang</b>. Palet ini bukan sekadar estetika — ini yang <b>menceritakan asal produk</b>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: GO TO MARKET & TIMELINE -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 7 / 8</span><span class="chip">Execution</span></div>
+  <div class="title">Channel Plan &amp; Timeline</div>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Channel Plan (3&ndash;4 bulan)</h3>
+      <table>
+        <thead><tr><th>Channel</th><th>Timing</th><th>Peran</th></tr></thead>
+        <tbody>
+          <tr><td><b>E-commerce</b><br><span style="font-size:13px; color:#8A7A6A;">Shopee, Tokped, TikTok Shop</span></td><td>Bulan 1&ndash;3</td><td><b>Plan A, bukan B.</b> Lab test klaim, copy, harga</td></tr>
+          <tr><td><b>Minimarket</b><br><span style="font-size:13px; color:#8A7A6A;">Alfamart, Indomaret</span></td><td>Bulan 3&ndash;4</td><td>Mass reach. Negosiasi mulai bulan 1</td></tr>
+          <tr><td><b>KOL seeding</b><br><span style="font-size:13px; color:#8A7A6A;">30&ndash;50 nano/micro</span></td><td>Bulan 2&ndash;4</td><td>General lifestyle, bukan female-fitness only</td></tr>
+          <tr><td><b>WA Community</b></td><td>Bulan 1&ndash;4</td><td>Owned channel, repeat driver. Bangun dari nol</td></tr>
+          <tr><td>Hypermarket &amp; traditional</td><td>Bulan 6+</td><td>Di luar scope timeline ini</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Timeline: Okt 2026 &rarr; Mar 2027</h3>
+      <div class="phase"><div class="phase-name">0. Foundation</div><div class="phase-desc">Kunci nama &amp; positioning &middot; spec produk &amp; klaim &middot; pre-consult BPOM (MD/ML) &middot; filing trademark &middot; approval budget</div><div class="phase-pic">20 Okt &ndash; 2 Nov<br>Brand / Reg / Product</div></div>
+      <div class="phase"><div class="phase-name">1. Regulatory &amp; IP</div><div class="phase-desc">BPOM e-registration: formulasi, uji lab, draft label, dossier klaim &middot; halal paralel &middot; trademark clearance</div><div class="phase-pic">Nov 2026 &ndash; Jan 2027<br>Regulatory / QA</div></div>
+      <div class="phase"><div class="phase-name">2. Brand &amp; Packaging</div><div class="phase-desc">Identity, logo, warna, kemasan &middot; <b>review kepatuhan label sebelum print</b> &middot; pricing &amp; pack architecture</div><div class="phase-pic">Nov 2026 &ndash; Jan 2027<br>Brand / Kreatif</div></div>
+      <div class="phase"><div class="phase-name">3. Pre-launch</div><div class="phase-desc">Listing e-commerce (pre-order) &middot; KOL seeding &middot; WA community build &middot; teaser</div><div class="phase-pic">Feb &ndash; awal Mar 2027<br>Marketing / Sales</div></div>
+      <div class="phase" style="margin-bottom:0;"><div class="phase-name" style="background:var(--gold); color:#3E2F05;">4. Launch</div><div class="phase-desc">Live launch + promo + minimarket mulai masuk</div><div class="phase-pic"><b>Maret 2027</b><br>Semua tim</div></div>
+      <div class="note" style="margin-top:12px;">Launch sengaja <b>pasca-Ramadan</b> (&asymp;8 Feb &ndash; 9 Mar 2027). Jan&ndash;Feb inflamed semua brand dan BPOM butuh waktu. Campaign besar biasanya di Q1 2027, jadi Maret masih pas untuk hijau.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: RISK & APPROVAL -->
+<div class="slide">
+  <div class="meta"><span class="chip">Slide 8 / 8</span><span class="chip">Approval</span></div>
+  <div class="title">Risk, Open Questions &amp; Approval</div>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Risk Register</h3>
+      <table>
+        <thead><tr><th>Risk</th><th>Mitigasi</th></tr></thead>
+        <tbody>
+          <tr><td><b>BPOM molor</b></td><td>Filing hari ini &middot; pre-consult minggu 1 &middot; utamakan <b>MD</b> (lokal) bukan ML (import)</td></tr>
+          <tr><td><b>Trademark ditolak</b></td><td>Mark komposit + 2 cadangan (SILO, MILL)</td></tr>
+          <tr><td><b>Klaim ditolak BPOM</b></td><td>Fase 1 pakai klaim ringan; klaim berat menyusul</td></tr>
+          <tr><td><b>General mass jadi generic</b></td><td>1 ide tajam + 1 signature visual + bikin noise, bukan wow</td></tr>
+          <tr><td><b>Listing minimarket molor</b></td><td>E-commerce = plan A, minimarket = upside</td></tr>
+          <tr><td><b>WA Community belum ada</b></td><td>Bangun dari nol sejak bulan 1, alokasi budget seeding</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px; font-size:14px; color:var(--ink-soft);">
+        <b style="color:var(--brown);">Screening trademark awal:</b> BARN, SILO, MILL — kosong di F&amp;B Indonesia.
+        AVENA (ada "Avena Oat Milk Snack Bar" &amp; AVENAFIT), TERRA (terdaftar di kategori snack), GRANO ("Grano Goods" &amp; "Granobar") — tidak boleh.
+        <i>Wajib clearance resmi kelas 30 + cek domain + IG handle sebelum printing.</i>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Open Questions</h3>
+      <ol style="margin-left:22px; font-size:15.5px;">
+        <li style="margin-bottom:7px;"><b>MD atau ML?</b> Produksi lokal jauh lebih cepat &amp; murah dari import. Perlu konfirmasi tim Regulatory.</li>
+        <li style="margin-bottom:7px;"><b>Timeline BPOM 3&ndash;4 bulan realistis?</b> Aggressive. Confirm sebelum commit tanggal launch.</li>
+        <li style="margin-bottom:7px;"><b>Supplier bahan lokal?</b> Snack bar Indonesia banyak pakai sorgum &amp; oats lokal untuk harga terjangkau — bisa jadi pembeda?</li>
+        <li style="margin-bottom:7px;"><b>Anggaran brand &amp; KOL</b> untuk Q1 2027.</li>
+        <li style="margin-bottom:7px;"><b>Struktur brand</b> — berdiri sendiri, atau di bawah payung Mamaho / POIPOI?</li>
+        <li style="margin-bottom:7px;"><b>Kapan diumumkan?</b> Soft launch atau eksplisit sebagai "pengganti BUMIL"?</li>
+      </ol>
+    </div>
+  </div>
+  <div style="margin-top:16px; text-align:center;" class="box brown">
+    <div class="lbl">Mohon approval untuk</div>
+    <div style="font-size:22px; font-weight:700; margin-top:8px;">① Nama BARN + mark komposit &nbsp;|&nbsp; ② Positioning general mass &nbsp;|&nbsp; ③ Klasifikasi pangan umum &nbsp;|&nbsp; ④ Launch Maret 2027</div>
+    <div class="sm" style="margin-top:8px;">Setelah approval, filing trademark &amp; pre-consult BPOM dimulai minggu ini.</div>
+  </div>
+  <div class="footer"><span>Brand &amp; Marketing — POIPOI</span><span>BARN Brand Platform — Q1 2027 Launch</span></div>
+</div>
+
+</body>
+</html>
