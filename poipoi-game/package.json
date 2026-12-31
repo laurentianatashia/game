@@ -1,0 +1,31 @@
+{
+  "name": "poipoi-game",
+  "version": "1.0.0",
+  "description": "POIPOI Cereal Bar Adventure — Mario-style web game",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "phaser",
+    "game",
+    "platformer",
+    "poipoi"
+  ],
+  "author": "POIPOI Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3",
+    "vite": "^5.4.21",
+    "vitest": "^1.6.1"
+  }
+}
