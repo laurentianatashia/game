@@ -10,9 +10,13 @@ export class BootScene extends Phaser.Scene {
     const cx = this.scale.width / 2;
     const cy = this.scale.height / 2;
 
-    if (this.textures.exists('__test')) {
-      // skip in tests
-    }
+    // Error handling
+    this.load.on('loaderror', (file) => {
+      console.error('[BootScene] Asset failed to load:', file.key, file.src);
+    });
+    this.load.on('complete', () => {
+      console.log('[BootScene] All assets loaded. Starting Menu scene.');
+    });
 
     // Logo (drawn procedurally if asset missing)
     if (ASSETS.ui.logo) {
