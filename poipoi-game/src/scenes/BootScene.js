@@ -14,9 +14,6 @@ export class BootScene extends Phaser.Scene {
     this.load.on('loaderror', (file) => {
       console.error('[BootScene] Asset failed to load:', file.key, file.src);
     });
-    this.load.on('complete', () => {
-      console.log('[BootScene] All assets loaded. Starting Menu scene.');
-    });
 
     // Logo (drawn procedurally if asset missing)
     if (ASSETS.ui.logo) {
@@ -67,21 +64,12 @@ export class BootScene extends Phaser.Scene {
       if (path && key !== 'logo') this.load.image(`ui-${key}`, path);
     }
 
-    // Audio - skip for now to test if it's blocking the boot
-    // if (ASSETS.audio.jingle) {
-    //   this.load.audio('jingle', ASSETS.audio.jingle);
-    // }
-
-    // Force start Menu after 3 seconds regardless of load state (safety net)
-    this.time.delayedCall(3000, () => {
-      if (this.scene.isActive('Boot')) {
-        console.warn('[BootScene] Forced start Menu after 3s timeout');
-        this.scene.start('Menu');
-      }
-    });
+    // Audio - skip during boot to avoid blocking. AudioManager will load lazily
+    // on first user interaction (which unlocks browser audio context anyway).
   }
 
   create() {
+    console.log('[BootScene] All assets loaded. Starting Menu scene.');
     this.scene.start('Menu');
   }
 }

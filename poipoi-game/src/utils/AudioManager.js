@@ -1,3 +1,5 @@
+import { ASSETS } from '../data/assets.js';
+
 const STORAGE_KEY = 'poipoi-game:muted';
 
 export class AudioManager {
@@ -6,10 +8,13 @@ export class AudioManager {
     this.muted = this._loadMuted();
     this.unlocked = false;
     this._bgmKey = null;
+    this._audioLoaded = false;
   }
 
   unlock() {
     if (this.unlocked) return;
+    // Load audio lazily on first user interaction (browser audio policy)
+    this._ensureAudioLoaded();
     if (this.scene.sound && this.scene.sound.context) {
       if (this.scene.sound.context.state === 'suspended') {
         this.scene.sound.context.resume();
@@ -18,12 +23,30 @@ export class AudioManager {
     this.unlocked = true;
   }
 
+  _ensureAudioLoaded() {
+    if (this._audioLoaded) return;
+    if (!this.scene.cache.audio.exists('jingle') && ASSETS.audio.jingle) {
+      try {
+        this.scene.load.audio('jingle', ASSETS.audio.jingle);
+        this.scene.load.start(); // start any pending loads
+      } catch (e) {
+        console.warn('[AudioManager] Failed to load audio:', e);
+      }
+    }
+    this._audioLoaded = true;
+  }
+
   playBgm(key, volume = 0.5) {
     if (!key) return;
     this._bgmKey = key;
     if (this.muted) return;
-    this.scene.sound.stopAll();
-    this.scene.sound.play(key, { loop: true, volume });
+    if (!this.scene.cache.audio.exists(key)) return; // audio not loaded yet
+    try {
+      this.scene.sound.stopAll();
+      this.scene.sound.play(key, { loop: true, volume });
+    } catch (e) {
+      console.warn('[AudioManager] Failed to play BGM:', e);
+    }
   }
 
   stopBgm() {
@@ -32,7 +55,10 @@ export class AudioManager {
 
   playSfx(key, volume = 1) {
     if (this.muted || !key) return;
-    this.scene.sound.play(key, { volume });
+    if (!this.scene.cache.audio.exists(key)) return;
+    try {
+      this.scene.sound.play(key, { volume });
+    } catch (e) {}
   }
 
   toggleMute() {
