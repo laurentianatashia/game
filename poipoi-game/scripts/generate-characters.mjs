@@ -62,27 +62,27 @@ function charSVG(char, pose) {
 
   // headwear
   if (char === 'hikari') {
-    svg += `<rect x="18" y="8" width="28" height="6" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
-    svg += `<circle cx="24" cy="4" r="4" fill="#ff66b3" stroke="#000" stroke-width="2"/>`;
-    svg += `<circle cx="40" cy="4" r="4" fill="#ff66b3" stroke="#000" stroke-width="2"/>`;
-    svg += `<circle cx="32" cy="4" r="3" fill="#ff66b3" stroke="#000" stroke-width="2"/>`;
+    svg += `<rect x="14" y="10" width="36" height="7" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
+    svg += `<path d="M22 7 Q30 0 32 7 Q34 0 42 7 L32 10 Z" fill="#ff66b3" stroke="#000" stroke-width="2"/>`;
+    svg += `<circle cx="32" cy="8" r="2.5" fill="#ff66b3" stroke="#000" stroke-width="1"/>`;
   } else if (char === 'sora') {
-    svg += `<path d="M14 14 Q32 -2 50 14 Z" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
-    svg += `<rect x="14" y="12" width="36" height="4" fill="#2e7d32" stroke="#000" stroke-width="2"/>`;
+    svg += `<path d="M14 16 Q32 0 50 16 Z" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
+    svg += `<ellipse cx="32" cy="16" rx="20" ry="3" fill="#2e7d32" stroke="#000" stroke-width="1"/>`;
   } else {
-    svg += `<rect x="12" y="8" width="40" height="5" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
-    svg += `<path d="M18 12 Q32 -2 46 12" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
+    svg += `<ellipse cx="32" cy="14" rx="22" ry="3" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
+    svg += `<path d="M20 14 Q32 -2 44 14 Z" fill="${o.hat}" stroke="#000" stroke-width="2"/>`;
   }
 
   // clothing
   if (char === 'hikari') {
-    svg += `<rect x="22" cy="44" width="4" height="8" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
-    svg += `<rect x="38" cy="44" width="4" height="8" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
-    svg += `<rect x="20" cy="50" width="24" height="14" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
+    svg += `<rect x="20" cy="42" width="5" height="10" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
+    svg += `<rect x="39" cy="42" width="5" height="10" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
+    svg += `<rect x="18" cy="50" width="28" height="16" fill="${o.overalls}" stroke="#000" stroke-width="2"/>`;
+    svg += `<circle cx="32" cy="56" r="2" fill="#ffeb3b" stroke="#000" stroke-width="1"/>`;
   } else if (char === 'sora') {
-    svg += `<rect x="18" cy="42" width="28" height="3" fill="#fff" stroke="#000" stroke-width="1"/>`;
+    svg += `<rect x="16" cy="46" width="32" height="4" fill="#fff" stroke="#000" stroke-width="1"/>`;
   } else {
-    svg += `<rect x="20" cy="48" width="24" height="16" fill="${o.vest}" stroke="#000" stroke-width="2"/>`;
+    svg += `<rect x="18" cy="48" width="28" height="18" fill="${o.vest}" stroke="#000" stroke-width="2"/>`;
     svg += `<rect x="24" cy="56" width="6" height="5" fill="#5d4037" stroke="#000" stroke-width="1"/>`;
   }
 
