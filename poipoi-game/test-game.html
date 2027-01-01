@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><title>POIPOI Test</title></head>
+<body>
+<div id="output" style="font-family:monospace;white-space:pre-wrap;padding:20px;background:#000;color:#0f0;font-size:11px;"></div>
+<iframe id="game" src="https://poipoi-game.vercel.app/" style="width:960px;height:540px;border:1px solid red;"></iframe>
+<script>
+const out = document.getElementById('output');
+const log = (msg) => { out.textContent += new Date().toISOString().substr(11,12) + ' ' + msg + '\n'; };
+log('Page loaded, waiting for iframe...');
+const iframe = document.getElementById('game');
+iframe.addEventListener('load', () => {
+  log('Iframe loaded');
+  try {
+    const iw = iframe.contentWindow;
+    const id = iframe.contentDocument;
+    log('Window: ' + (iw ? 'exists' : 'null'));
+    log('Document: ' + (id ? 'exists' : 'null'));
+    log('Canvas count: ' + id.querySelectorAll('canvas').length);
+    log('Game container: ' + (id.getElementById('game-container') ? 'exists' : 'missing'));
+    setTimeout(() => {
+      const canvas = id.querySelector('canvas');
+      if (canvas) {
+        log('Canvas dimensions: ' + canvas.width + 'x' + canvas.height);
+        log('Canvas display: ' + canvas.style.width + 'x' + canvas.style.height);
+        // Try to draw canvas to see if there's anything
+        try {
+          const ctx = canvas.getContext('2d');
+          const data = ctx.getImageData(canvas.width/2, canvas.height/2, 1, 1).data;
+          log('Center pixel RGBA: ' + Array.from(data).join(','));
+        } catch(e) { log('Cannot read canvas (cross-origin): ' + e.message); }
+      }
+    }, 3000);
+  } catch(e) {
+    log('Error: ' + e.message);
+  }
+});
+
+// Catch console messages from iframe
+window.addEventListener('message', (e) => log('MSG: ' + e.data));
+log('Script complete');
+</script>
+</body>
+</html>

@@ -67,10 +67,18 @@ export class BootScene extends Phaser.Scene {
       if (path && key !== 'logo') this.load.image(`ui-${key}`, path);
     }
 
-    // Audio
-    if (ASSETS.audio.jingle) {
-      this.load.audio('jingle', ASSETS.audio.jingle);
-    }
+    // Audio - skip for now to test if it's blocking the boot
+    // if (ASSETS.audio.jingle) {
+    //   this.load.audio('jingle', ASSETS.audio.jingle);
+    // }
+
+    // Force start Menu after 3 seconds regardless of load state (safety net)
+    this.time.delayedCall(3000, () => {
+      if (this.scene.isActive('Boot')) {
+        console.warn('[BootScene] Forced start Menu after 3s timeout');
+        this.scene.start('Menu');
+      }
+    });
   }
 
   create() {
