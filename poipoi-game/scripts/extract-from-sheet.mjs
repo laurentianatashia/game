@@ -18,9 +18,9 @@ const GUIDE = '/Users/laurentianatashia/Downloads/POIPOI Character Guide_ Hikari
 
 // Use slightly padded bounds to capture full character including outline
 const MAINS = {
-  hikari: { left: 50,  top: 30,    width: 180, height: 270 },
-  sora:   { left: 40,  top: 340,   width: 175, height: 250 },
-  mori:   { left: 30,  top: 620,   width: 200, height: 280 }
+  hikari: { left: 50,  top: 30,    width: 180, height: 250 },
+  sora:   { left: 40,  top: 340,   width: 175, height: 240 },
+  mori:   { left: 30,  top: 620,   width: 200, height: 250 }
 };
 
 async function extractSprite(input, output, box) {
